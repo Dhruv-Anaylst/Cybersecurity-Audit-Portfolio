@@ -1,0 +1,13 @@
+id,ticket,environment,kind,artifact,implementer,deployed_at
+D01,C01,production,normal,build01,P01,2026-04-02T10:00:00Z
+D02,C02,production,normal,build02,P02,2026-04-12T11:00:00Z
+D03,C03,production,normal,build03,P03,2026-04-22T12:00:00Z
+D04,C04,production,emergency,build04,P03,2026-05-02T12:00:00Z
+D05,C05,production,normal,build05,P04,2026-05-10T10:00:00Z
+D06,C06,production,normal,build06,P01,2026-05-11T16:00:00Z
+D07,C07,production,normal,build07,P03,2026-05-23T13:00:00Z
+D08,C08,production,emergency,build08,P05,2026-06-01T15:00:00Z
+D09,C09,production,normal,build09,P01,2026-06-12T12:00:00Z
+D10,C10,production,normal,build10,P02,2026-06-18T10:00:00Z
+D11,C11,staging,normal,build11,P01,2026-06-19T16:00:00Z
+D12,C12,production,normal,build12,P04,2026-06-27T17:00:00Z

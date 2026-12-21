@@ -1,0 +1,9 @@
+id,host,context,root_login,password,kbd_interactive
+X01,H01,office,no,no,no
+X02,H01,bastion,no,no,no
+X03,H02,office,no,no,no
+X04,H02,bastion,prohibit-password,no,no
+X05,H03,office,no,no,no
+X06,H03,bastion,no,no,no
+X07,H04,office,no,no,no
+X08,H04,bastion,no,no,no

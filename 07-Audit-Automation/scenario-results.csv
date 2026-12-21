@@ -1,0 +1,7 @@
+control,unit,baseline,modeled,observation
+AC-05,Q04,Fail,Pass,deny / 90 seconds after revocation
+AWS-04,A02,Fail,Pass,Latest qualifying delivery = 2026-06-30T23:50:00Z
+ISO-02,V02,Fail,Pass,Restore 3600 seconds / limit 3600
+ITGC-01,D06,Review,Pass,Approval minus deployment = -300 seconds
+ITGC-02,D06,Review,Pass,Implementer P01 / approver P09
+ITGC-04,D06,Fail,Pass,"Deployed build06 / approved build06-old, build06"

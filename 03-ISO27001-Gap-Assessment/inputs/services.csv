@@ -1,0 +1,5 @@
+id,service,owner,rto_min,rpo_min,test_interval_days
+V01,Settlement,Finance IT,120,15,90
+V02,Ledger,Accounting IT,60,10,90
+V03,Reporting,Data Platform,480,240,180
+V04,Directory,Identity Operations,90,15,90

@@ -1,0 +1,5 @@
+id,account,logging,multi_region,management_reads,management_writes,last_delivery
+T01,A01,1,1,1,1,2026-06-30T23:55:00Z
+T02,A02,1,1,1,1,2026-06-30T21:30:00Z
+T03,A02,1,0,0,1,2026-06-30T23:59:00Z
+T04,A03,0,0,0,0,

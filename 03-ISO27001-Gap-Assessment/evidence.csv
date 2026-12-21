@@ -1,4 +1,21 @@
-Control,Criterion,Observation,Status
-ISO-01,A.5.9 inventory records must include owners,All 6 sampled assets have owners,Pass
-ISO-02,A.8.13 internal restore test interval at most 90 days,Latest successful restore test 121 days ago,Fail
-ISO-03,A.5.18 privileged access reviews require sign-off,"Quarterly review listed, signature page missing",Review
+control,unit,status,detail,sources
+ISO-01,V01,Fail,Age 121 days / limit 90,R01 V01
+ISO-01,V02,Pass,Age 13 days / limit 90,R03 V02
+ISO-01,V03,Pass,Age 51 days / limit 180,R04 V03
+ISO-01,V04,Pass,Age 9 days / limit 90,R05 V04
+ISO-02,V01,Pass,Restore 6120 seconds / limit 7200,R01 V01
+ISO-02,V02,Fail,Restore 5220 seconds / limit 3600,R03 V02
+ISO-02,V03,Pass,Restore 10800 seconds / limit 28800,R04 V03
+ISO-02,V04,Pass,Restore 5400 seconds / limit 5400,R05 V04
+ISO-03,V01,Pass,Data gap 600 seconds / limit 900,R01 V01
+ISO-03,V02,Pass,Data gap 600 seconds / limit 600,R03 V02
+ISO-03,V03,Pass,Data gap 11700 seconds / limit 14400,R04 V03
+ISO-03,V04,Pass,Data gap 840 seconds / limit 900,R05 V04
+ISO-04,V01,Pass,Reviewer = P12,R01 V01
+ISO-04,V02,Pass,Reviewer = P12,R03 V02
+ISO-04,V03,Review,Reviewer = unknown,R04 V03
+ISO-04,V04,Pass,Reviewer = P13,R05 V04
+ISO-05,V01,Pass,Integrity = verified,R01 V01
+ISO-05,V02,Pass,Integrity = verified,R03 V02
+ISO-05,V03,Pass,Integrity = verified,R04 V03
+ISO-05,V04,Pass,Integrity = verified,R05 V04

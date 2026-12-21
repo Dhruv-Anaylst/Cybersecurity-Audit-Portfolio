@@ -1,0 +1,9 @@
+id,role,state,owner,approved_by,mfa,review_due
+U01,admin,active,P01,P09,phishing_resistant,2026-07-30
+U02,admin,active,P02,P09,otp,2026-07-15
+U03,analyst,active,P03,P10,otp,2026-08-31
+U04,admin,active,P04,,phishing_resistant,2026-07-15
+U05,admin,disabled,P05,P09,none,2026-01-01
+U06,analyst,disabled,P06,P10,otp,2026-06-01
+U07,admin,active,P07,P09,phishing_resistant,2026-06-15
+U08,automation,active,P08,P09,none,2026-09-01

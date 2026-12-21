@@ -1,4 +1,25 @@
-Control,Criterion,Observation,Status
-LIN-01,Direct SSH login as root must be disabled,PermitRootLogin = prohibit-password,Fail
-LIN-02,Disable SSH password authentication,PasswordAuthentication = no,Pass
-LIN-03,Enable host firewall,"Firewall active, default incoming deny",Pass
+control,unit,status,detail,sources
+LIN-01,H01/bastion,Pass,PermitRootLogin = no,H01 X02
+LIN-01,H01/office,Pass,PermitRootLogin = no,H01 X01
+LIN-01,H02/bastion,Fail,PermitRootLogin = prohibit-password,H02 X04
+LIN-01,H02/office,Pass,PermitRootLogin = no,H02 X03
+LIN-01,H03/bastion,Pass,PermitRootLogin = no,H03 X06
+LIN-01,H03/office,Pass,PermitRootLogin = no,H03 X05
+LIN-01,H04/bastion,Pass,PermitRootLogin = no,H04 X08
+LIN-01,H04/office,Pass,PermitRootLogin = no,H04 X07
+LIN-02,H01/bastion,Pass,Password = no / interactive = no,H01 X02
+LIN-02,H01/office,Pass,Password = no / interactive = no,H01 X01
+LIN-02,H02/bastion,Pass,Password = no / interactive = no,H02 X04
+LIN-02,H02/office,Pass,Password = no / interactive = no,H02 X03
+LIN-02,H03/bastion,Pass,Password = no / interactive = no,H03 X06
+LIN-02,H03/office,Pass,Password = no / interactive = no,H03 X05
+LIN-02,H04/bastion,Pass,Password = no / interactive = no,H04 X08
+LIN-02,H04/office,Pass,Password = no / interactive = no,H04 X07
+LIN-03,H01,Pass,Agent active = 1,H01 L01
+LIN-03,H02,Pass,Agent active = 1,H02 L02
+LIN-03,H03,Pass,Agent active = 1,H03 L03
+LIN-03,H04,Review,Agent active = unknown,H04
+LIN-04,H01,Pass,Last receipt = 2026-06-30T23:58:00Z,H01 L01
+LIN-04,H02,Pass,Last receipt = 2026-06-30T23:52:00Z,H02 L02
+LIN-04,H03,Fail,Last receipt = 2026-06-30T23:15:00Z,H03 L03
+LIN-04,H04,Review,Last receipt = unknown,H04

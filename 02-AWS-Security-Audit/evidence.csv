@@ -1,4 +1,13 @@
-Control,Criterion,Observation,Status
-AWS-01,Enable all four S3 public access blocks,archive-lab flags = true / true / true / true,Pass
-AWS-02,Enable versioning for the archive,archive-lab versioning = Suspended,Fail
-AWS-03,Record multi-region management activity,"trail-lab logging = true, multi-region = true, management events = all",Pass
+control,unit,status,detail,sources
+AWS-01,B01,Pass,Effective flags 1 / 1 / 1 / 1,A01 B01
+AWS-01,B02,Pass,Effective flags 1 / 1 / 1 / 1,A01 B02
+AWS-01,B03,Pass,Effective flags 1 / 1 / 1 / 1,A02 B03
+AWS-01,B04,Fail,Effective flags 1 / 1 / 1 / 0,A02 B04
+AWS-01,B06,Pass,Effective flags 1 / 1 / 1 / 1,A02 B06
+AWS-02,B01,Pass,Versioning = Enabled,A01 B01
+AWS-02,B02,Fail,Versioning = Suspended,A01 B02
+AWS-02,B03,Pass,Versioning = Enabled,A02 B03
+AWS-03,A01,Pass,1 qualifying trails of 1,A01 T01
+AWS-03,A02,Pass,1 qualifying trails of 2,A02 T02 T03
+AWS-04,A01,Pass,Latest qualifying delivery = 2026-06-30T23:55:00Z,A01 T01
+AWS-04,A02,Fail,Latest qualifying delivery = 2026-06-30T21:30:00Z,A02 T02

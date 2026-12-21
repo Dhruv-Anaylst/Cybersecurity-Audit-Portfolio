@@ -1,30 +1,201 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Security audit overview | Simulated portfolio</title>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Northline | Assurance review · Q2 2026</title>
 <style>
-*{box-sizing:border-box}body{margin:0 auto;padding:4vw;max-width:1060px;background:#f1f5f8;color:#142c42;font:16px/1.55 system-ui}
-header{background:#112e48;color:white;padding:clamp(18px,4vw,44px);border-radius:18px}
-small{font-weight:700;letter-spacing:.09em;color:#166967}header small{color:#72e6d0}
-h1{font-size:clamp(26px,5vw,44px);margin:.25em 0 .65em;line-height:1.15}
-section{display:flex;gap:14px;flex-wrap:wrap}section div{flex:1;min-width:105px;font-size:14px}b{display:block;font-size:32px}
-article,footer{padding:20px;margin:12px 0;background:white;border:1px solid #dce5ed;border-radius:12px}
-h3{margin:5px 0}h2{margin:28px 0 12px}aside{float:right;font-weight:bold;padding:4px 10px;border-radius:6px;font-size:14px;background:#dff5ed}
-.High,.Critical{background:#ffe3dc;color:#8c2b1a}.Medium{background:#fff1c3;color:#724600}
-summary{cursor:pointer;color:#086962;font-weight:600;margin-top:8px}select{padding:6px;border-radius:6px}
-@media(max-width:450px){aside{float:none;width:fit-content;margin-bottom:6px}}
+:root{--ink:#112f39;--muted:#506974;--paper:#f2f5f5;--line:#dae4e3;--green:#12806c;--red:#d45241;--amber:#e2a140}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 "Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--paper)}
+header{background:#102f39;color:#fff}main,.mast{width:min(1240px,93%);margin:auto}
+.mast,.row,.title,.toolbar,.legend,nav,.identity{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.mast,.row,.title{justify-content:space-between}.mast{min-height:68px;padding:12px 0}
+.identity{font-size:19px;letter-spacing:-.5px;font-weight:650}.mark{display:inline-grid;place-content:center;width:32px;height:32px;background:#7eecd1;color:#133742;border-radius:8px;font-weight:800;font-size:21px}
+.tag,small,.eyebrow{font:650 11px/1.4 "Consolas",monospace;text-transform:uppercase;letter-spacing:1.1px}.tag{color:#94ecd6;border:1px solid #46837f;padding:5px 10px;border-radius:4px}
+.title{margin:28px 0 22px}.eyebrow,small,.muted{color:var(--muted)}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(28px,3vw,37px);letter-spacing:-1.3px;line-height:1.25;margin:5px 0}
+h2{font-size:19px;letter-spacing:-.35px}h3{font-size:16px}.muted,.legend,footer{font-size:13px}
+button,select,input{font:inherit;color:inherit;min-height:38px;border:1px solid #bacdcd;border-radius:7px;background:#fff;padding:7px 12px;max-width:100%}
+button,select,summary{cursor:pointer}button:hover,summary:hover{background:#eff8f5}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #4273e5;outline-offset:2px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.panel,.stats>div{background:#fff;border:1px solid var(--line);border-radius:13px;padding:20px 23px;min-width:0}
+.stats>div{padding:16px 22px}.stats b{font-size:36px;line-height:1.25;letter-spacing:-1px;font-variant-numeric:tabular-nums;display:block;margin:4px 0}
+.accent{color:#b0392d}.columns{display:grid;grid-template-columns:1.2fr 1fr;gap:14px;margin:14px 0 22px}
+.legend{gap:12px;color:var(--muted)}.dot{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px}
+.Pass{background:var(--green)}.Fail{background:var(--red)}.Review{background:var(--amber)}
+#chart{margin:14px 0 4px}.bar{width:100%;padding:5px 0;display:grid;grid-template-columns:132px 1fr 76px;align-items:center;gap:10px;text-align:left;border:none;font-size:14px;font-weight:600;min-height:35px}
+.track{display:flex;gap:2px;height:13px;overflow:hidden;border-radius:3px}.count{text-align:right;font:13px Consolas,monospace}
+.criticalRow{display:grid;grid-template-columns:68px 1fr 56px;align-items:center;gap:10px;padding:12px 0;text-align:left;border:0;border-radius:0;border-top:1px solid var(--line);width:100%;font-size:14px}
+.criticalRow:first-child{margin-top:12px}.criticalRow b{font-weight:620}.criticalRow span:last-child{text-align:right}
+.pill{display:inline-block;font-size:12px;font-weight:650;padding:4px 9px;border-radius:5px;background:#e7eef2;color:#35505d}
+.pCritical,.pFail{background:#ffebe8;color:#a22b23}.pHigh{background:#ffefda;color:#8f480a}.pMedium,.pReview{background:#fff3ce;color:#79530b}.pPass{background:#dbf4ec;color:#095c50}
+nav{gap:20px;border-bottom:1px solid #bccdce}nav button{padding:10px 2px;background:transparent;font-weight:650;border:0;border-bottom:3px solid transparent;border-radius:0;font-size:15px;color:var(--muted)}
+nav [aria-pressed=true]{border-bottom-color:var(--green);color:var(--ink)}
+.toolbar{gap:10px;margin:17px 0;font-size:14px}.toolbar input{flex:1;min-width:140px}.toolbar button{font-weight:600}
+summary{list-style:none;display:grid;grid-template-columns:95px minmax(180px,1fr) 130px 165px 22px;align-items:center;gap:12px;padding:15px 18px}
+summary::-webkit-details-marker{display:none}summary:after{content:"+";font-size:22px;text-align:center}
+details[open] summary:after{content:"−"}details{border-bottom:1px solid var(--line)}details:last-child{border:0}details[open] summary{background:#eff8f5}
+#items{padding:0;overflow:hidden;margin-top:10px}summary strong{font-size:15px}summary small{display:block;margin-top:3px;letter-spacing:.45px}
+.body{padding:14px 22px 22px;max-width:980px;overflow-wrap:anywhere}.body p{margin-top:10px}.body b{font-weight:650;color:#106353}
+footer{margin:24px 0 36px;color:var(--muted)}[hidden]{display:none!important}.empty{padding:22px}
+@media(max-width:990px){.columns{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}summary{grid-template-columns:90px 1fr 110px 25px}summary>span:nth-child(4){display:none}}
+@media(max-width:610px){body{font-size:14px}.mast{gap:8px}.identity{font-size:16px}.title{margin:18px 0}.stats,.columns{gap:8px}.stats>div,.panel{padding:14px}.stats b{font-size:30px}.bar{grid-template-columns:105px 1fr 68px;gap:6px;font-size:12px}.count{font-size:12px}.criticalRow{grid-template-columns:58px 1fr 42px;font-size:13px}.row{gap:6px}.legend{font-size:12px}nav{gap:12px}nav button{font-size:13px}summary{grid-template-columns:66px minmax(90px,1fr) 18px;gap:6px;padding:12px 9px}summary>span:nth-child(3){display:none}summary strong{font-size:14px}.pill{font-size:11px;padding:3px 5px}summary small{font-size:10px}.tag{font-size:10px}.body{padding:10px 14px 18px}.toolbar select{flex:auto}.eyebrow,small{font-size:10px}.muted{font-size:12px}}
 </style>
-<header><small>SIMULATED DATA &nbsp; / &nbsp; FIVE AUDITS</small><h1>Security audit overview</h1><section><!--cards--></section></header>
-<main><h2>Remediation priorities</h2>
-<label>Risk status <select id="filter"><option>All</option><option>Open</option><option>Closed</option></select></label>
-<p id="empty" hidden>No risks match this filter.</p>
-<!--risks-->
-<footer><strong>Evidence requests</strong><ul><!--reviews--></ul>Scores reflect likelihood × impact. Control counts describe the original assessment.</footer></main>
+</head>
+<body>
+<header><div class="mast"><div class="identity"><span class="mark">N</span>Northline &nbsp; / &nbsp; Internal audit</div><span class="tag">Simulated engagement</span></div></header>
+<main>
+<div class="title"><div><div class="eyebrow">Q2 2026 &nbsp; / &nbsp; Technology assurance</div>
+<h1>Security control review</h1><p class="muted">Baseline as of 1 July 2026 · All timestamps in UTC</p></div>
+<button id="export">Download current view ↓</button></div>
+<section class="stats" id="stats" aria-label="Baseline totals"></section>
+<div class="columns">
+<section class="panel"><div class="row"><h2>Results by domain</h2>
+<div class="legend"><span><i class="dot Pass"></i>Pass</span><span><i class="dot Fail"></i>Fail</span><span><i class="dot Review"></i>Review</span></div></div>
+<div id="chart"></div><p class="muted">Select a domain to inspect its tests. Counts follow the legend order.</p></section>
+<section class="panel"><div class="row"><h2>Critical findings</h2><span class="pill pCritical">Priority review</span></div>
+<div id="critical"></div><p class="muted">Select a finding for supporting evidence and closure criteria.</p></section></div>
+<nav aria-label="Views"><button data-mode="risks">Risk register</button><button data-mode="results">Evidence explorer</button><button data-mode="changes">What-if replay</button></nav>
+<div class="toolbar">
+<select aria-label="Domain" id="domain"><option value="">All domains</option></select>
+<select aria-label="Status or severity" id="status"></select>
+<input type="search" aria-label="Search" id="search" placeholder="Search by control, record, owner or finding">
+<button id="clear">Reset</button></div>
+<div class="row"><strong id="total" aria-live="polite"></strong><span class="muted" id="hint"></span></div>
+<section id="items" class="panel" aria-label="Filtered records"></section>
+<noscript>Enable JavaScript to inspect local records or use the Markdown workpapers.</noscript>
+<footer>Northline is fictional. Results are assessed against scenario-specific criteria. Headline totals always reflect the full baseline.</footer>
+</main>
+<script type="application/json" id="data">%%DATA%%</script>
 <script>
-const filter = document.querySelector('#filter');
-filter.onchange = () => {
-  for (const item of document.querySelectorAll('article')) {
-    item.hidden = filter.value !== 'All' && item.dataset.state !== filter.value;
+'use strict';
+const $ = id => document.getElementById(id);
+const data = JSON.parse($('data').textContent);
+const names = {AC:'Identity',AWS:'AWS',ISO:'Recovery',LIN:'Linux',ITGC:'IT controls'};
+const domain = r => r.control.split('-')[0];
+const id = r => r.control + ' / ' + r.unit;
+const lookup = rows => new Map(rows.map(r => [id(r),r]));
+const evidence = lookup(data.results), risk = lookup(data.risks), request = lookup(data.requests);
+const states = ['Pass','Fail','Review'];
+const modeOptions = {risks:['Critical','High','Medium','Overdue'], results:states, changes:['Fail','Review']};
+const hints = {risks:'Sorted by score, then deadline',results:'Expand a row for source IDs and file locations',changes:'Modeled changes only · No issues closed'};
+let mode='risks', visible=[];
+function node(tag, text, cls) {
+  const el = document.createElement(tag);
+  if (text !== undefined) el.textContent = text;
+  if (cls) el.className = cls;
+  return el;
+}
+function badge(text) {return node('span',text,'pill p'+text)}
+function card(label,value,note,cls) {
+  const box=node('div');
+  box.append(node('small',label),node('b',value,cls),node('p',note,'muted'));
+  $('stats').append(box);
+}
+const priority = data.risks.filter(r=>r.band==='Critical');
+const due = data.risks.filter(r=>r.overdue_days>0);
+card('Tests performed',data.results.length,Object.keys(data.tests).length+' procedures');
+card('Open findings',data.risks.length,priority.length+' critical','accent');
+card('Past due',due.length,'Of '+data.risks.length+' open findings');
+card('Evidence gaps',data.requests.length,new Set(data.requests.map(r=>r.request)).size+' distinct requests');
+for (const [code,name] of Object.entries(names)) {
+  $('domain').add(new Option(name,code));
+  const rows=data.results.filter(r=>domain(r)===code);
+  const counts=states.map(s=>rows.filter(r=>r.status===s).length);
+  const button=node('button',undefined,'bar'), track=node('span',undefined,'track');
+  counts.forEach((count,i)=>{
+    if(!count) return;
+    const seg=node('span','',states[i]);
+    seg.style.flex=count;
+    track.append(seg);
+  });
+  button.append(node('span',name),track,node('span',counts.join(' / '),'count'));
+  button.setAttribute('aria-label', name+' '+states.map((s,i)=>counts[i]+' '+s).join(', '));
+  button.onclick=()=>switchView('results',code,'',true);
+  $('chart').append(button);
+}
+for (const r of priority) {
+  const button=node('button',undefined,'criticalRow');
+  button.append(node('small',r.control),node('b',r.title),node('span',r.score+'/25','accent'));
+  button.onclick=()=>switchView('risks','',r.control,true);
+  $('critical').append(button);
+}
+function describe(box,label,text) {
+  const line=node('p');
+  line.append(node('b',label+'  ·  '),document.createTextNode(text));
+  box.append(line);
+}
+function entry(r) {
+  const raw=evidence.get(id(r)), issue=risk.get(id(r)), pending=request.get(id(r));
+  const spec=data.tests[r.control], detail=node('details'), head=node('summary'), title=node('span');
+  title.append(node('strong',mode==='risks'?r.title:spec.criterion),node('small',id(r)+'  ·  '+names[domain(r)]));
+  const left=node('span');
+  left.append(badge(r.band||r.status||r.baseline));
+  const timing=mode==='risks'?(r.overdue_days?r.overdue_days+' days late':'Due '+r.due):mode==='results'?raw.sources:'→ '+r.modeled;
+  head.append(left,title,node('span',mode==='risks'?r.score+' / 25':spec.lens,'muted'),node('span',timing,r.overdue_days?'accent':'muted'));
+  const box=node('div',undefined,'body');
+  describe(box,'Criterion',spec.criterion);
+  describe(box,'Baseline',raw.status+' · '+raw.detail);
+  if (mode==='changes') describe(box,'Modeled outcome',r.modeled+' · '+r.observation);
+  if (issue) {
+    describe(box,'Risk',issue.likelihood+' × '+issue.impact+' = '+issue.score+' · '+issue.rationale);
+    describe(box,'Owner',issue.owner+' · Opened '+issue.opened+' · Due '+issue.due);
+    describe(box,'Action',issue.action);
+    describe(box,'Closure test',issue.closure);
   }
-  document.querySelector('#empty').hidden = !!document.querySelector('article:not([hidden])');
+  if (pending) describe(box,pending.request,pending.owner+' · Due '+pending.due+' · '+pending.requested);
+  for (const ref of raw.sources.split(' ')) {
+    const [file,line]=data.records[ref];
+    describe(box,ref,file+' · line '+line);
+  }
+  describe(box,'SQL',spec.domain+'/tests.sql · line '+spec.line);
+  detail.append(head,box);
+  return detail;
+}
+function render() {
+  const code=$('domain').value, status=$('status').value, query=$('search').value.trim().toLowerCase();
+  visible=data[mode].filter(r=>{
+    const fields=[...Object.values(r),...Object.values(evidence.get(id(r))),data.tests[r.control].criterion,...Object.values(request.get(id(r))||{})];
+    return (!code||domain(r)===code) &&
+      (!status||(status==='Overdue'?r.overdue_days>0:(r.band||r.status||r.baseline)===status)) &&
+      fields.join(' ').toLowerCase().includes(query);
+  });
+  $('total').textContent=visible.length+' of '+data[mode].length+' records';
+  $('hint').textContent=hints[mode];
+  $('export').disabled=!visible.length;
+  $('items').replaceChildren(...visible.map(entry));
+  if(!visible.length) $('items').append(node('p','No matching records. Reset filters to see all rows.','empty'));
+}
+function switchView(next,code='',query='',jump=false) {
+  mode=next;
+  $('domain').value=code;
+  $('search').value=query;
+  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
+  $('status').replaceChildren(new Option(mode==='changes'?'All baseline decisions':mode==='risks'?'All priorities':'All decisions',''));
+  modeOptions[mode].forEach(s=>$('status').add(new Option(s,s)));
+  render();
+  if(jump) {
+    if(visible.length===1) $('items').firstElementChild.open=true;
+    document.querySelector('nav').scrollIntoView();
+  }
+}
+$('export').onclick=()=>{
+  if(!visible.length) return;
+  const quote=v=>'"'+String(v).replace(/^[=+@-]/,"'$&").replaceAll('"','""')+'"';
+  const keys=Object.keys(visible[0]);
+  const lines=[keys,...visible.map(r=>keys.map(k=>r[k]))].map(row=>row.map(quote).join(','));
+  const url=URL.createObjectURL(new Blob([lines.join('\r\n')],{type:'text/csv;charset=utf-8'}));
+  const link=node('a');
+  link.href=url;
+  link.download='northline-'+mode+'.csv';
+  link.click();
+  setTimeout(()=>URL.revokeObjectURL(url),2000);
 };
-</script></html>
+$('domain').onchange=$('status').onchange=$('search').oninput=render;
+$('clear').onclick=()=>switchView(mode);
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>switchView(b.dataset.mode));
+switchView('risks');
+</script>
+</body>
+</html>

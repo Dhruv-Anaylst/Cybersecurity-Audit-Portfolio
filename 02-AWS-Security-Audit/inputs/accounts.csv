@@ -1,0 +1,4 @@
+id,environment,block_acls,ignore_acls,block_policy,restrict_buckets
+A01,production,1,1,1,1
+A02,production,1,1,1,0
+A03,development,0,0,0,0

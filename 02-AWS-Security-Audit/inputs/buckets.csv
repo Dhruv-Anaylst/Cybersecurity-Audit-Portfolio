@@ -1,0 +1,7 @@
+id,account,tier,block_acls,ignore_acls,block_policy,restrict_buckets,versioning
+B01,A01,critical,0,0,0,0,Enabled
+B02,A01,critical,1,1,1,1,Suspended
+B03,A02,critical,0,0,0,1,Enabled
+B04,A02,standard,1,1,1,0,Enabled
+B05,A03,standard,0,0,0,0,Off
+B06,A02,standard,1,1,1,1,Off

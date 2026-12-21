@@ -1,9 +1,30 @@
-Control,Criterion,Observation,Status
-AC-01,Guest must be disabled,Guest enabled = false,Pass
-AC-02,Every administrator needs recorded approval,"Admin A approved, Admin B approval file unavailable",Review
-AC-03,Enabled human accounts must require passwords,3 of 3 require passwords,Pass
-AC-04,Minimum password length must be at least 14,Local minimum = 8 characters,Fail
-AC-05,Lockout threshold must be 1 to 10,Threshold = 5 attempts,Pass
-AC-06,Enable all firewall profiles,"Domain, Private and Public enabled",Pass
-AC-07,Real-time endpoint protection must be active,Real-time protection active,Pass
-AC-08,Audit successful and failed logons,Logon = Success and Failure,Pass
+control,unit,status,detail,sources
+AC-01,U01,Pass,MFA method = phishing_resistant,U01
+AC-01,U02,Fail,MFA method = otp,U02
+AC-01,U04,Pass,MFA method = phishing_resistant,U04
+AC-01,U07,Pass,MFA method = phishing_resistant,U07
+AC-02,U01,Pass,Owner P01 / approver P09 / due 2026-07-30,U01
+AC-02,U02,Pass,Owner P02 / approver P09 / due 2026-07-15,U02
+AC-02,U04,Review,Owner P04 / approver unknown / due 2026-07-15,U04
+AC-02,U07,Fail,Owner P07 / approver P09 / due 2026-06-15,U07
+AC-03,S01,Pass,Lifetime 900 seconds,S01 U01
+AC-03,S02,Pass,Lifetime 900 seconds,S02 U02
+AC-03,S04,Pass,Lifetime 900 seconds,S04 U04
+AC-03,S05,Pass,Lifetime 900 seconds,S05 U05
+AC-03,S06,Fail,Lifetime 1800 seconds,S06 U07
+AC-03,S07,Pass,Lifetime 900 seconds,S07 U01
+AC-04,Q01,Pass,allow / -1 seconds relative to expiry,Q01 S01 U01
+AC-04,Q02,Pass,deny / +0 seconds relative to expiry,Q02 S01 U01
+AC-04,Q03,Pass,allow / -660 seconds relative to expiry,Q03 S02 U02
+AC-04,Q04,Pass,allow / -510 seconds relative to expiry,Q04 S02 U02
+AC-04,Q05,Pass,deny / -480 seconds relative to expiry,Q05 S02 U02
+AC-04,Q06,Pass,allow / -1080 seconds relative to expiry,Q06 S03 U03
+AC-04,Q07,Pass,deny / -420 seconds relative to expiry,Q07 S04 U04
+AC-04,Q08,Pass,allow / -60 seconds relative to expiry,Q08 S05 U05
+AC-04,Q09,Pass,allow / -840 seconds relative to expiry,Q09 S06 U07
+AC-04,Q10,Pass,deny / +0 seconds relative to expiry,Q10 S07 U01
+AC-04,Q11,Pass,allow / -421 seconds relative to expiry,Q11 S04 U04
+AC-04,Q12,Pass,allow / -180 seconds relative to expiry,Q12 S07 U01
+AC-05,Q04,Fail,allow / 90 seconds after revocation,Q04 S02 U02
+AC-05,Q05,Pass,deny / 120 seconds after revocation,Q05 S02 U02
+AC-05,Q07,Pass,deny / 0 seconds after revocation,Q07 S04 U04

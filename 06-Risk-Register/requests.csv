@@ -1,0 +1,7 @@
+request,control,unit,owner,due,requested
+PBC-01,AC-02,U04,Access governance lead,2026-07-03,Provide the dated independent approval and source grant identifier for U04.
+PBC-02,ISO-04,V03,Continuity lead,2026-07-06,Provide the reviewer attestation for R04 and evidence of their authority.
+PBC-03,LIN-03,H04,Monitoring lead,2026-07-02,Provide an inventory-linked agent status and collector receipt for H04.
+PBC-03,LIN-04,H04,Monitoring lead,2026-07-02,Provide an inventory-linked agent status and collector receipt for H04.
+PBC-04,ITGC-01,D06,Release manager,2026-07-02,"Provide the build06 decision history, reviewer identity and immutable deployment record."
+PBC-04,ITGC-02,D06,Release manager,2026-07-02,"Provide the build06 decision history, reviewer identity and immutable deployment record."

@@ -1,4 +1,36 @@
-Control,Criterion,Observation,Status
-ITGC-01,Approve every routine release before deployment,"CH01 approved 09:00 deployed 10:00, CH02 approved 11:25 deployed 11:00",Fail
-ITGC-02,Separate approver from implementer,CH01 A/B and CH02 C/D are distinct pairs,Pass
-ITGC-03,Disable accounts within 24 hours of departure,"EX01 disabled after 2 hours, EX02 after 5 hours",Pass
+control,unit,status,detail,sources
+ITGC-01,D01,Pass,Approval minus deployment = -3600 seconds,D01 J01
+ITGC-01,D02,Fail,Approval minus deployment = 1500 seconds,D02 J02
+ITGC-01,D03,Pass,Approval minus deployment = -600 seconds,D03 J03
+ITGC-01,D05,Pass,Approval minus deployment = -3600 seconds,D05 J05
+ITGC-01,D06,Review,Exact approval unavailable,D06 J06
+ITGC-01,D07,Pass,Approval minus deployment = -3600 seconds,D07 J07
+ITGC-01,D09,Pass,Approval minus deployment = -3000 seconds,D09 J09
+ITGC-01,D10,Pass,Approval minus deployment = -1200 seconds,D10 J10 J11
+ITGC-01,D12,Pass,Approval minus deployment = -7200 seconds,D12 J12
+ITGC-02,D01,Pass,Implementer P01 / approver P07,D01 J01
+ITGC-02,D02,Pass,Implementer P02 / approver P07,D02 J02
+ITGC-02,D03,Fail,Implementer P03 / approver P03,D03 J03
+ITGC-02,D04,Pass,Implementer P03 / approver P08,D04 J04
+ITGC-02,D05,Pass,Implementer P04 / approver P08,D05 J05
+ITGC-02,D06,Review,Implementer P01 / approver unknown,D06 J06
+ITGC-02,D07,Pass,Implementer P03 / approver P09,D07 J07
+ITGC-02,D08,Pass,Implementer P05 / approver P09,D08 J08
+ITGC-02,D09,Pass,Implementer P01 / approver P09,D09 J09
+ITGC-02,D10,Pass,Implementer P02 / approver P07,D10 J10 J11
+ITGC-02,D12,Pass,Implementer P04 / approver P09,D12 J12
+ITGC-03,D04,Pass,Retrospective lag = 86400 seconds,D04 J04
+ITGC-03,D08,Fail,Retrospective lag = 93600 seconds,D08 J08
+ITGC-04,D01,Pass,Deployed build01 / approved build01,D01 J01
+ITGC-04,D02,Pass,Deployed build02 / approved build02,D02 J02
+ITGC-04,D03,Pass,Deployed build03 / approved build03,D03 J03
+ITGC-04,D04,Pass,Deployed build04 / approved build04,D04 J04
+ITGC-04,D05,Pass,Deployed build05 / approved build05,D05 J05
+ITGC-04,D06,Fail,Deployed build06 / approved build06-old,D06 J06
+ITGC-04,D07,Pass,Deployed build07 / approved build07,D07 J07
+ITGC-04,D08,Pass,Deployed build08 / approved build08,D08 J08
+ITGC-04,D09,Pass,Deployed build09 / approved build09,D09 J09
+ITGC-04,D10,Pass,"Deployed build10 / approved build10, build10-old",D10 J10 J11
+ITGC-04,D12,Pass,Deployed build12 / approved build12,D12 J12
+ITGC-05,E01,Pass,Elapsed 7200 seconds,E01 Z01
+ITGC-05,E02,Pass,Elapsed 86400 seconds,E02 Z02

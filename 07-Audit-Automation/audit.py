@@ -1,73 +1,82 @@
-"""Build an offline dashboard from reviewed CSV evidence. Python 3.10+."""
-from pathlib import Path
+"""Build or verify the complete offline portfolio. Run with --help for options."""
+import argparse
 from collections import Counter
-from html import escape
-import csv
-import sys
+from contextlib import closing
+import json
+import sqlite3
 
-ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "08-Security-Dashboard" / "index.html"
-
-
-def read(path):
-    with path.open(encoding="utf-8-sig", newline="") as stream:
-        rows = list(csv.DictReader(stream))
-    if not rows or any(None in r or not all(v and v.strip() for v in r.values()) for r in rows):
-        raise ValueError(f"Empty or malformed data in {path}")
-    return rows
+from engine import (ROOT, CODE, RISK, WEB, DOMAINS, CUT, csv_text, read_csv, load,
+                    procedures, evaluate, require)
+from report import reconcile, workpaper, matrix, register, scenario
 
 
-def score(likelihood, impact):
-    a, b = int(likelihood), int(impact)
-    if not (1 <= a <= 5 and 1 <= b <= 5):
-        raise ValueError("Ratings must be 1 to 5")
-    n = a * b
-    return n, "Low" if n < 5 else "Medium" if n < 10 else "High" if n < 17 else "Critical"
+def build():
+    with closing(sqlite3.connect(":memory:")) as db:
+        sources = load(db)
+        tests = procedures()
+        rows = evaluate(db, tests, sources)
+        changes = scenario(db, rows, tests, sources)
+        require(evaluate(db, tests, sources) == rows, "Scenario escaped isolation")
+    requests = read_csv(RISK / "requests.csv")
+    risks = reconcile(rows, read_csv(RISK / "treatments.csv"), requests)
+    output = {RISK / "risks.csv": csv_text(risks),
+              RISK / "REGISTER.md": register(tests, risks, requests),
+              CODE / "MATRIX.md": matrix(tests, rows),
+              CODE / "scenario-results.csv": csv_text(changes)}
+    catalog = {t.control: dict(domain=t.domain, criterion=t.criterion, lens=t.lens,
+                              line=t.line) for t in tests}
+    for folder in DOMAINS:
+        subset = [r for r in rows if catalog[r["control"]]["domain"] == folder.name]
+        output[folder / "evidence.csv"] = csv_text(subset)
+        output[folder / "WORKPAPERS.md"] = workpaper(folder, tests, subset, sources)
+    snapshot = dict(cut=CUT, tests=catalog, records=sources, results=rows,
+                    risks=risks, requests=requests, changes=changes)
+    template = (WEB / "template.html").read_text(encoding="utf8")
+    require(template.count("%%DATA%%") == 1, "Missing dashboard data marker")
+    payload = json.dumps(snapshot, separators=(",", ":"), ensure_ascii=True).replace("<", r"\u003c")
+    output[WEB / "index.html"] = template.replace("%%DATA%%", payload)
+    return output, snapshot
 
 
-def validate(checks, risks):
-    ids = [r["Control"] for r in checks]
-    findings = [r["Control"] for r in risks]
-    if len(set(ids)) != len(ids) or len(set(findings)) != len(findings):
-        raise ValueError("Duplicate ID")
-    if any(r["Status"] not in {"Pass", "Fail", "Review"} for r in checks):
-        raise ValueError("Invalid control status")
-    if set(findings) != {r["Control"] for r in checks if r["Status"] == "Fail"}:
-        raise ValueError("Failed controls and risk IDs differ")
-    for r in risks:
-        if r["Status"] not in {"Open", "Closed"}:
-            raise ValueError("Invalid risk status")
-        r["score"], r["band"] = score(r["Likelihood"], r["Impact"])
+def verify(files):
+    return [p for p, text in files.items() if not p.exists() or p.read_text(encoding="utf8") != text]
 
 
-def render():
-    files = sorted(ROOT.glob("0[1-5]-*/evidence.csv"))
-    if len(files) != 5:
-        raise ValueError("Expected five audit samples")
-    checks = [dict(r, folder=p.parent.name) for p in files for r in read(p)]
-    risks = read(ROOT / "06-Risk-Register" / "risks.csv")
-    validate(checks, risks)
-    counts = Counter(r["Status"] for r in checks)
-    cards = "".join(f"<div><b>{n}</b>{label}</div>" for label, n in [
-        ("Controls", len(checks)), ("Passed", counts["Pass"]), ("Failed", counts["Fail"]),
-        ("Awaiting evidence", counts["Review"]), ("Open risks", sum(r["Status"] == "Open" for r in risks))])
-    rows = ""
-    for risk in sorted(risks, key=lambda r: (r["Status"] == "Closed", -r["score"])):
-        r = {k: escape(str(v)) for k, v in risk.items()}
-        rows += f"""<article data-state="{r['Status']}"><aside class="{r['band']}">{r['score']}/25 · {r['band']}</aside>
-<small>{r['Control']} / {r['Status']}</small><h3>{r['Finding']}</h3>
-{r['Owner']} · {r['Action']}<details><summary>Closure test</summary>{r['Retest']}</details></article>"""
-    pending = "".join(f"<li>{escape(r['Control'])} — {escape(r['Observation'])}</li>"
-                      for r in checks if r["Status"] == "Review")
-    template = OUT.with_name("template.html").read_text(encoding="utf8")
-    return template.replace("<!--cards-->", cards).replace("<!--risks-->", rows).replace("<!--reviews-->", pending)
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--check", action="store_true", help="detect stale outputs without writing")
+    mode.add_argument("--trace", nargs=2, metavar=("CONTROL", "UNIT"), help="explain one result")
+    mode.add_argument("--scenario", action="store_true", help="show modeled decision changes")
+    args = parser.parse_args()
+    files, snap = build()
+    if args.trace:
+        control, unit = args.trace
+        hit = next((r for r in snap["results"] if (r["control"],r["unit"]) == (control,unit)), None)
+        if not hit:
+            parser.error("Unknown control/unit pair. See MATRIX.md and the domain workpapers.")
+        test = snap["tests"][control]
+        print(f"{control} / {unit} / {hit['status']}\n{test['criterion']}\n{hit['detail']}")
+        print(f"{test['domain']}/tests.sql:{test['line']}")
+        for ref in hit["sources"].split():
+            path, line = snap["records"][ref]
+            print(f"{path}:{line} {read_csv(ROOT / path)[line-2]}")
+        return
+    if args.scenario:
+        print(files[CODE / "scenario-results.csv"], end="")
+        return
+    if args.check:
+        stale = verify(files)
+        if stale:
+            raise SystemExit("Stale outputs: " + ", ".join(str(p.relative_to(ROOT)) for p in stale))
+    else:
+        for path, text in files.items():
+            path.write_text(text, encoding="utf8", newline="\n")
+    print(f"{len(snap['records'])} records / {len(snap['tests'])} procedures / {len(snap['results'])} tests")
+    print(dict(Counter(r["status"] for r in snap["results"])))
+    print(dict(Counter(r["band"] for r in snap["risks"])))
+    print(sum(bool(r["overdue_days"]) for r in snap["risks"]), "overdue")
 
 
 if __name__ == "__main__":
-    page = render()
-    if "--check" in sys.argv:
-        if OUT.read_text(encoding="utf8") != page:
-            raise SystemExit("Dashboard is stale. Run audit.py again.")
-    else:
-        OUT.write_text(page, encoding="utf8", newline="\n")
-    print("Validated five audits and reconciled risk IDs.")
+    main()
