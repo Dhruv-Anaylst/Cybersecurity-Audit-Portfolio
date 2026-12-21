@@ -1,0 +1,61 @@
+case,task,activity,pool,start_min,finish_min,wait_after_prerequisites_min,driving_predecessor
+BASE,M,Declare and mobilize,command,0,8,0,
+BASE,N,Activate network,platform,8,18,0,M
+BASE,D,Recover directory,platform,18,53,0,N
+BASE,R,Restore reporting,archive,18,123,0,N
+BASE,QD,Verify directory,assurance,53,60,0,D
+BASE,S,Replay settlement,archive,123,168,105,R
+BASE,L,Replay ledger,archive,168,200,150,S
+BASE,QL,Verify ledger,assurance,200,210,0,L
+BASE,QS,Reconcile settlement,assurance,210,222,0,QL
+BASE,QR,Validate reporting,assurance,222,237,12,QS
+ORDER,M,Declare and mobilize,command,0,8,0,
+ORDER,N,Activate network,platform,8,18,0,M
+ORDER,D,Recover directory,platform,18,53,0,N
+ORDER,L,Replay ledger,archive,18,50,0,N
+ORDER,S,Replay settlement,archive,50,95,32,L
+ORDER,QD,Verify directory,assurance,53,60,0,D
+ORDER,QL,Verify ledger,assurance,60,70,0,QD
+ORDER,QS,Reconcile settlement,assurance,95,107,0,S
+ORDER,R,Restore reporting,archive,95,200,77,S
+ORDER,QR,Validate reporting,assurance,200,215,0,R
+LANE,M,Declare and mobilize,command,0,8,0,
+LANE,N,Activate network,platform,8,18,0,M
+LANE,D,Recover directory,platform,18,53,0,N
+LANE,L,Replay ledger,ledger_dedicated,18,50,0,N
+LANE,S,Replay settlement,archive,18,63,0,N
+LANE,QD,Verify directory,assurance,53,60,0,D
+LANE,QL,Verify ledger,assurance,60,70,0,QD
+LANE,R,Restore reporting,archive,63,168,45,S
+LANE,QS,Reconcile settlement,assurance,70,82,0,QL
+LANE,QR,Validate reporting,assurance,168,183,0,R
+WARM,M,Declare and mobilize,command,0,8,0,
+WARM,N,Activate network,platform,8,18,0,M
+WARM,D,Recover directory,platform,18,33,0,N
+WARM,L,Replay ledger,archive,18,50,0,N
+WARM,QD,Verify directory,assurance,33,40,0,D
+WARM,QL,Verify ledger,assurance,50,60,0,L
+WARM,S,Replay settlement,archive,50,95,32,L
+WARM,QS,Reconcile settlement,assurance,95,107,0,S
+WARM,R,Restore reporting,archive,95,200,77,S
+WARM,QR,Validate reporting,assurance,200,215,0,R
+PAIR,M,Declare and mobilize,command,0,8,0,
+PAIR,N,Activate network,platform,8,18,0,M
+PAIR,D,Recover directory,platform,18,33,0,N
+PAIR,L,Replay ledger,archive,18,50,0,N
+PAIR,QD,Verify directory,assurance,33,40,0,D
+PAIR,QL,Verify ledger,assurance,50,60,0,L
+PAIR,S,Replay settlement,archive,50,95,32,L
+PAIR,QS,Reconcile settlement,assurance,95,107,0,S
+PAIR,R,Restore reporting,archive,95,200,77,S
+PAIR,QR,Validate reporting,assurance,200,215,0,R
+DATA,M,Declare and mobilize,command,0,8,0,
+DATA,N,Activate network,platform,8,18,0,M
+DATA,D,Recover directory,platform,18,53,0,N
+DATA,L,Replay ledger,archive,18,50,0,N
+DATA,S,Replay settlement,archive,50,95,32,L
+DATA,QD,Verify directory,assurance,53,60,0,D
+DATA,QL,Verify ledger,assurance,60,70,0,QD
+DATA,QS,Reconcile settlement,assurance,95,107,0,S
+DATA,R,Restore reporting,archive,95,200,77,S
+DATA,QR,Validate reporting,assurance,200,215,0,R

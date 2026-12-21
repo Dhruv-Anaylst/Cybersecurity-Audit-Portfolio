@@ -1,0 +1,5 @@
+id,left,right,owner,objective
+SD01,F01,F02,Treasury,Separate payment creation from release
+SD02,F03,F04,Disputes,Separate refund initiation from authorization
+SD03,F05,F06,Controllership,Separate journal posting from sign-off
+SD04,F07,F02,Vendor management,Separate beneficiary changes from payment release

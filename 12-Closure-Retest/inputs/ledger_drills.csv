@@ -1,0 +1,4 @@
+drill,day,service,rto_seconds,rpo_seconds,integrity,workload,operator,witness
+DR1,2026-07-03,V02,3610,480,verified,full,P40,P42
+DR2,2026-07-06,V02,3525,540,verified,full,P40,P43
+DR3,2026-07-09,V02,3600,600,verified,full,P41,P43

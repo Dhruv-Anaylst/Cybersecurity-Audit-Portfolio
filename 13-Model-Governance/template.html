@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none'">
+<title>Northline · Model review</title>
+<style>
+:root{--ink:#152d36;--muted:#50636e;--line:#d3dfde;--g:#007260;--red:#ad3829}
+*{box-sizing:border-box}body{margin:0;background:#f1f5f4;color:var(--ink);font:16px/1.5 'Segoe UI',system-ui,sans-serif}
+header{background:#112f39;color:white}main,.nav{max-width:1140px;width:94%;margin:auto}
+.nav,.row,.metric{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.nav{min-height:64px;font-size:18px;font-weight:650;padding:12px 0}.nav small{color:#85e7d3}
+h1,h2,p{margin:0}h1{font-size:clamp(26px,4vw,38px);letter-spacing:-1.4px;line-height:1.2;margin:6px 0}
+h2{font-size:19px;letter-spacing:-.5px}small,.tag{font:600 12px/1.5 Consolas,monospace;letter-spacing:1px;text-transform:uppercase}
+small,.muted{color:var(--muted)}.muted{font-size:14px}.intro{margin:24px 0}
+section{border:1px solid var(--line);background:white;border-radius:15px;padding:24px;min-width:0}
+.controls,.panes{display:grid;gap:16px;grid-template-columns:1fr 1fr;margin-bottom:16px}.panes{grid-template-columns:1.3fr 1fr}
+button{background:white;border:1px solid #a3b7b7;border-radius:7px;padding:8px 14px;color:var(--ink);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+button:hover{background:#daeee9}label{font-weight:600}output{font:700 28px/1.3 Consolas,monospace;color:var(--g)}
+input{width:100%;accent-color:var(--g);margin:12px 0;cursor:pointer;height:22px}
+.tag{color:var(--red);background:#ffede8;padding:5px 10px;border-radius:5px}.ok{background:#dff6eb;color:#00654f}
+.metric{padding:13px 0;border-bottom:1px solid var(--line)}.metric strong{font-size:19px}
+.note{background:#edf6f2;color:#144d47;border-radius:8px;padding:12px;margin:15px 0 4px;font-size:15px}
+svg{display:block;width:100%;margin:9px 0 0}svg text{font:14px 'Segoe UI',sans-serif;fill:#425c65}
+#days{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:15px}
+.day{padding:14px;background:#f3f6f6;border-radius:10px}.day b{font-size:22px;display:block}
+.track{height:7px;background:#dce5e4;border-radius:4px;margin-top:10px}.track div{height:100%;border-radius:4px;background:var(--g)}.track .over{background:var(--red)}
+footer{margin:20px 0 32px;color:var(--muted);font-size:14px}
+@media(max-width:770px){.controls,.panes{grid-template-columns:1fr}section{padding:16px}.metric{font-size:14px}#days{grid-template-columns:1fr 1fr}.intro{margin:18px 0}}
+</style></head>
+<body><header><div class="nav">Northline &nbsp; / &nbsp; Model review <small>13 &nbsp; · &nbsp; Synthetic decisions</small></div></header>
+<main>
+<div class="row intro"><div><small>Shadow evaluation &nbsp; / &nbsp; August 2026</small><h1>Which exceptions get missed?</h1>
+<p class="muted"><span id="sample"></span></p></div><button id="reset">Reset policy</button></div>
+<div class="controls">
+<section><div class="row"><label for="t">Candidate score cutoff</label><output id="cut" for="t"></output></div>
+<input id="t" type="range" min="0" max="100" value="50"><div class="row muted"><span>Refer more</span><span>Refer fewer</span></div></section>
+<section><div class="row"><label for="c">Review capacity per day</label><output id="cap" for="c"></output></div>
+<input id="c" type="range" min="1" max="12" value="6"><div class="row muted"><span>1 review</span><span>12 reviews</span></div></section></div>
+<div class="panes"><section><div class="row"><h2>Feasible cutoffs</h2><span class="tag ok" id="band"></span></div>
+<p class="muted">Peak queue by score cutoff. Green marks the range meeting both rules.</p>
+<svg viewBox="0 0 560 248" role="img" aria-label="Peak referrals per day by integer score cutoff">
+<rect id="shade" fill="#cbf1e1" y="16" height="190"></rect>
+<path d="M36 16H536 M36 111H536 M36 206H536" stroke="#c6d7d7" fill="none"/>
+<text x="7" y="21">12</text><text x="14" y="116">6</text><text x="14" y="211">0</text>
+<text x="32" y="230">0</text><text x="150" y="230">25</text><text x="278" y="230">50</text><text x="402" y="230">75</text><text x="516" y="230">100</text>
+<path id="curve" fill="none" stroke="#175366" stroke-width="3"/>
+<path id="limit" stroke="#ab4d19" stroke-dasharray="6 5" stroke-width="2"/>
+<path id="cursor" stroke="#122f39" stroke-width="1.5"/><circle id="point" fill="#122f39" r="6" stroke="white" stroke-width="2"/>
+</svg>
+<p class="muted">Orange line = capacity. The black dot shows your selected cutoff. A feasible score must also catch every urgent case.</p></section>
+<section aria-live="polite"><div class="row"><h2>Candidate decision</h2><span id="status" class="tag"></span></div>
+<div class="metric">Accuracy<strong id="accuracy"></strong></div>
+<div class="metric">Urgent cases missed<strong id="urgent"></strong></div>
+<div class="metric">Peak referrals / capacity<strong id="volume"></strong></div>
+<div class="metric">Total referrals<strong id="total"></strong></div>
+<p class="note" id="reason"></p>
+<p class="muted"><span id="current"></span></p></section></div>
+<section><div class="row"><h2>Daily referrals</h2><span class="muted">Review load against selected capacity</span></div><div id="days"></div><p id="changed" class="muted" style="margin-top:14px"></p></section>
+<footer>Exploratory replay on the same sample. Freeze a cutoff and use independent data before recommending deployment. The policy defaults to six reviews per day.</footer>
+</main>
+<script type="application/json" id="rows">%%ROWS%%</script>
+<script>
+const $=id=>document.getElementById(id);
+const rows=JSON.parse($('rows').textContent);
+const urgentCount=rows.filter(r=>r.priority==='urgent' && r.label===1).length;
+$('sample').textContent=rows.length+' paired submissions · '+urgentCount+' urgent deficiencies · '+new Set(rows.map(r=>r.day)).size+' mature event days';
+function score(t,model='candidate'){
+ const queue={}, missed=[];
+ let correct=0,total=0;
+ for(const r of rows){
+   const send=Number(r[model]>=t);
+   queue[r.day]=(queue[r.day]||0)+send;
+   total+=send;
+   if(send===r.label)correct++;
+   if(!send && r.label && r.priority==='urgent')missed.push(r.record);
+ }
+ return {t,queue,missed,correct,total,peak:Math.max(...Object.values(queue))};
+}
+const current=score(50,'current');
+$('current').textContent='Current model at 50 · '+(current.correct*100/rows.length).toFixed(1)+'% accuracy, '+current.missed.length+' urgent misses, '+current.peak+' peak referrals.';
+const points=Array.from({length:101},(_,i)=>score(i));
+const x=n=>36+5*n,y=n=>206-190*n/12;
+const attr=(id,values)=>Object.entries(values).forEach(([k,v])=>$(id).setAttribute(k,v));
+attr('curve',{d:points.map(p=>p.t?'H'+x(p.t)+'V'+y(p.peak):'M36 '+y(p.peak)).join(' ')});
+function draw(){
+ const t=+$('t').value,cap=+$('c').value,p=points[t];
+ const feasible=points.filter(r=>urgentCount&&r.peak<=cap&&!r.missed.length);
+ const low=feasible[0]?.t,high=feasible.at(-1)?.t;
+ $('cut').textContent=t;$('cap').textContent=cap;
+ $('band').textContent=feasible.length?low+' – '+high:'None';
+ attr('shade',{x:feasible.length?x(low)-2:0,width:feasible.length?(high-low)*5+4:0});
+ attr('limit',{d:'M36 '+y(cap)+'H536'});
+ attr('cursor',{d:'M'+x(t)+' 16V206'});
+ attr('point',{cx:x(t),cy:y(p.peak)});
+ const reasons=[];
+ const changes=rows.filter(r=>(r.candidate>=t)!==(r.candidate>=50)).map(r=>r.record);
+ $('changed').textContent=changes.length?'Changed referrals vs. candidate at 50 · '+changes.join(', '):'No changes from the proposed cutoff of 50.';
+ if(!urgentCount)reasons.push('No urgent positives.');
+ if(p.missed.length)reasons.push('Urgent misses: '+p.missed.join(', ')+'.');
+ if(p.peak>cap)reasons.push('Peak demand exceeds capacity by '+(p.peak-cap)+'.');
+ $('status').textContent=reasons.length?'Hold':'Meets sample rules';
+ $('status').className='tag'+(reasons.length?'':' ok');
+ $('accuracy').textContent=(100*p.correct/rows.length).toFixed(1)+'%';
+ $('urgent').textContent=p.missed.length+' / '+urgentCount;
+ $('volume').textContent=p.peak+' / '+cap;
+ $('total').textContent=p.total+' / '+rows.length;
+ $('reason').textContent=reasons.join(' ')||'All urgent cases referred within daily capacity.';
+ $('days').replaceChildren();
+ for(const [day,n] of Object.entries(p.queue)){
+   const block=document.createElement('div');block.className='day';
+   const label=document.createElement('small');label.textContent=day.slice(-2)+' August';
+   const value=document.createElement('b');value.textContent=n+' / '+cap;
+   const track=document.createElement('div');track.className='track';
+   const bar=document.createElement('div');bar.style.width=(100*n/12)+'%';
+   if(n>cap)bar.className='over';
+   track.append(bar);block.append(label,value,track);$('days').append(block);
+ }
+}
+$('t').oninput=$('c').oninput=draw;
+$('reset').onclick=()=>{$('t').value=50;$('c').value=6;draw()};
+draw();
+</script></body></html>

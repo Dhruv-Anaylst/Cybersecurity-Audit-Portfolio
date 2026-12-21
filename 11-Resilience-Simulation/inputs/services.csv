@@ -1,0 +1,5 @@
+id,service,ready_task,rto_min,rpo_min,checkpoint_group,base_age_min,paired_age_min,reference
+V01,Settlement,QS,120,15,financial,14,8,R01
+V02,Ledger,QL,60,10,financial,8,8,R03
+V03,Reporting,QR,480,240,reporting,195,195,R04
+V04,Directory,QD,90,15,directory,14,14,R05

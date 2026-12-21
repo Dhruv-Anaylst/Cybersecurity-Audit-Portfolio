@@ -1,0 +1,7 @@
+case,ordering,dedicated_ledger,directory_min,paired_snapshots,description
+BASE,fixed,0,35,0,Assumed queue order
+ORDER,search,0,35,0,Resequence existing crews
+LANE,search,1,35,0,Reserve an additional ledger restore crew
+WARM,search,0,15,0,Prestage directory recovery
+PAIR,search,0,15,1,Prestage directory and synchronize snapshots
+DATA,search,0,35,1,Synchronize snapshots only

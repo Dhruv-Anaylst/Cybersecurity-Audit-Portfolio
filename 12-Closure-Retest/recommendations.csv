@@ -1,0 +1,4 @@
+control,baseline,owner,recommendation,reason
+ITGC-04,D06,Release engineering lead,Reject closure,Gate exception at G08
+AC-05,Q04,Identity platform lead,Hold for evidence,210 of 211 decision records reconciled. Gap at api/2026-07-06
+ISO-02,V02,Ledger service owner,Recommend closure,DR2 and DR3 meet both objectives and integrity checks

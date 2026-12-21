@@ -1,0 +1,32 @@
+id,kind,label,active
+P11,person,Treasury associate,1
+P12,person,Regional lead,1
+P13,person,Refund specialist,1
+P14,person,GL accountant,1
+P15,person,Vendor administrator,1
+P16,person,Refund supervisor,1
+P17,person,Operations analyst,1
+P18,person,Close coordinator,1
+P19,person,Treasury manager,1
+P20,person,Former temporary cover,0
+G01,group,Treasury operations,1
+G02,group,Payment reviewers,1
+G03,group,Quarter end cover,1
+G04,group,Dispute handling,1
+G05,group,Finance close,1
+G06,group,Vendor desk,1
+G07,group,Regional backup,1
+R01,role,Payment maker,1
+R02,role,Payment releaser,1
+R03,role,Refund agent,1
+R04,role,Refund approver,1
+R05,role,Journal maker,1
+R06,role,Journal reviewer,1
+R07,role,Vendor editor,1
+F01,function,Create payment,1
+F02,function,Release payment,1
+F03,function,Initiate refund,1
+F04,function,Authorize refund,1
+F05,function,Post journal,1
+F06,function,Sign off journal,1
+F07,function,Edit beneficiary,1

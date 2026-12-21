@@ -1,0 +1,4 @@
+currency,platform_minor,processor_minor,ledger_minor,platform_rows,processor_rows,ledger_rows
+EUR,14100,10601,7601,4,4,3
+GBP,2400,2400,3000,1,1,1
+USD,30100,30100,30100,6,6,6

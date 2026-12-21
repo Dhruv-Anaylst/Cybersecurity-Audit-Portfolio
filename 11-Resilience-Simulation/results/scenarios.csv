@@ -1,0 +1,7 @@
+case,intervention,orders_examined,feasible_orders,rto_misses,rpo_misses,both_met,last_ready_min,ledger_min,ledger_chain
+BASE,Assumed queue order,1,1,2,1,2,237,210,M N R S L QL
+ORDER,Resequence existing crews,288,12,1,1,3,215,70,M N D QD QL
+LANE,Reserve an additional ledger restore crew,96,4,1,1,3,183,70,M N D QD QL
+WARM,Prestage directory recovery,288,12,0,1,3,215,60,M N L QL
+PAIR,Prestage directory and synchronize snapshots,288,12,0,0,4,215,60,M N L QL
+DATA,Synchronize snapshots only,288,12,1,0,3,215,70,M N D QD QL

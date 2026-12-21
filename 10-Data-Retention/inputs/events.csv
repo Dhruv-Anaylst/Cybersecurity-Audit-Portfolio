@@ -1,0 +1,16 @@
+event_id,case_id,copy_name,outcome,at_time
+E01,C01,primary,confirmed,2026-07-31T00:00:00Z
+E02,C01,index,confirmed,2026-07-31T00:00:01Z
+E03,C01,archive,confirmed,2026-08-29T11:00:00Z
+E04,C02,primary,confirmed,2026-08-27T00:00:00Z
+E05,C02,index,confirmed,2026-08-19T00:00:00Z
+E06,C02,archive,confirmed,2026-09-17T19:20:00Z
+E07,C03,index,confirmed,2026-08-14T11:15:00Z
+E08,C03,archive,confirmed,2026-09-29T00:00:00Z
+E09,C04,index,confirmed,2026-08-31T00:00:00Z
+E10,C05,primary,requested,2026-09-05T09:00:00Z
+E11,C05,index,failed,2026-09-07T20:00:00Z
+E12,C06,primary,confirmed,2026-09-18T12:00:00Z
+E13,C06,index,confirmed,2026-08-28T09:00:00Z
+E14,C07,primary,confirmed,2026-09-30T00:00:00Z
+E15,C08,index,requested,2026-09-25T08:00:00Z

@@ -1,0 +1,13 @@
+record,priority,label,current,candidate,effect
+M02,urgent,1,1,0,Regression
+M04,standard,0,1,0,Correction
+M05,urgent,0,1,0,Correction
+M06,standard,0,1,0,Correction
+M15,standard,1,0,1,Correction
+M17,urgent,0,1,0,Correction
+M18,standard,0,1,0,Correction
+M26,urgent,1,1,0,Regression
+M28,standard,0,1,0,Correction
+M29,urgent,0,1,0,Correction
+M41,urgent,0,1,0,Correction
+M42,standard,0,1,0,Correction

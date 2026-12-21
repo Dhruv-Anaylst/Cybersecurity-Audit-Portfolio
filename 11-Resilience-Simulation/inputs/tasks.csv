@@ -1,0 +1,11 @@
+task,activity,pool,minutes,requires,queue
+M,Declare and mobilize,command,8,,1
+N,Activate network,platform,10,M,1
+D,Recover directory,platform,35,N,2
+L,Replay ledger,archive,32,N,3
+S,Replay settlement,archive,45,N,2
+R,Restore reporting,archive,105,N,1
+QD,Verify directory,assurance,7,D,1
+QL,Verify ledger,assurance,10,L QD,2
+QS,Reconcile settlement,assurance,12,S QL,3
+QR,Validate reporting,assurance,15,R QL,4

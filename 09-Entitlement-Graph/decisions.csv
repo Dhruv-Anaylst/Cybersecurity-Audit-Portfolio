@@ -1,0 +1,17 @@
+person,scope,rule,status,reason,evidence,left_paths,right_paths
+P11,EU,SD01,Open,No waiver,none,E01 E22 E29,E02 E24 E25 E23 E30 / E03 E30
+P11,EU,SD04,One side,Single function present,n/a,,E02 E24 E25 E23 E30 / E03 E30
+P12,EU,SD01,One side,Single function present,n/a,E04 E22 E29,
+P12,US,SD01,One side,Single function present,n/a,,E05 E23 E30
+P12,US,SD04,One side,Single function present,n/a,,E05 E23 E30
+P13,US,SD02,Monitored,Current waiver with recorded review,W01 M01,E06 E26 E31,E07 E32
+P14,EU,SD03,Open,Outside waiver period,W02,E08 E27 E33,E09 E34
+P15,EU,SD01,One side,Single function present,n/a,,E11 E23 E30
+P15,EU,SD04,Open,Scope mismatch,W03,E10 E28 E35,E11 E23 E30
+P16,US,SD02,Open,No authorized independent approval,W04,E12 E26 E31,E13 E32
+P17,EU,SD01,One side,Single function present,n/a,E14 E22 E29,
+P17,US,SD01,One side,Single function present,n/a,E14 E22 E29,
+P18,EU,SD03,One side,Single function present,n/a,E16 E27 E33,
+P18,US,SD03,Open,Review older than seven days,W05 M05,E16 E27 E33,E17 E34
+P19,EU,SD01,One side,Single function present,n/a,,E18 E24 E25 E23 E30
+P19,EU,SD04,One side,Single function present,n/a,,E18 E24 E25 E23 E30

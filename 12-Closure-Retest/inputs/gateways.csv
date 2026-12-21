@@ -1,0 +1,15 @@
+day,path,inventory_count,decisions,denied,probe
+2026-07-02,web,12,12,12,deny
+2026-07-02,api,24,24,24,deny
+2026-07-03,web,14,14,14,deny
+2026-07-03,api,18,18,18,deny
+2026-07-04,web,9,9,9,deny
+2026-07-04,api,11,11,11,deny
+2026-07-05,web,8,8,8,deny
+2026-07-05,api,6,6,6,deny
+2026-07-06,web,15,15,15,deny
+2026-07-06,api,27,26,26,deny
+2026-07-07,web,13,13,13,deny
+2026-07-07,api,21,21,21,deny
+2026-07-08,web,14,14,14,deny
+2026-07-08,api,19,19,19,deny

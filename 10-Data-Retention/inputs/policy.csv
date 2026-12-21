@@ -1,0 +1,7 @@
+rule_id,record_class,copy_name,days
+P01,support,primary,30
+P02,support,index,30
+P03,support,archive,60
+P04,identity,primary,45
+P05,identity,index,45
+P06,identity,archive,90

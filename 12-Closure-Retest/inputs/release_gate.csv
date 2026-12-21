@@ -1,0 +1,12 @@
+id,day,kind,build,approval,implementer,reviewer,result,gate_reason
+G01,2026-07-02,normal,v21,v21,P21,P35,deployed,authorized
+G02,2026-07-03,normal,v22,v22,P22,P35,deployed,authorized
+G03,2026-07-03,normal,v23,v23,P21,P36,deployed,authorized
+G04,2026-07-04,normal,v24,v24,P23,P36,deployed,authorized
+G05,2026-07-05,normal,v25,v25,P25,P37,deployed,authorized
+G06,2026-07-05,normal,v26,v26,P22,P35,deployed,authorized
+G07,2026-07-06,normal,v27,v27,P21,P35,deployed,authorized
+G08,2026-07-07,normal,v28b,v28a,P23,P35,deployed,authorized
+G09,2026-07-08,normal,v29,v29,P22,P36,deployed,authorized
+G10,2026-07-09,normal,v30,v30,P22,P37,deployed,authorized
+G11,2026-07-10,rebuild,v31b,v31a,P24,P37,blocked,artifact_mismatch

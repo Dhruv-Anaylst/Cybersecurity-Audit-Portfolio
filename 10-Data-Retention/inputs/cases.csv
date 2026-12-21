@@ -1,0 +1,9 @@
+case_id,record_class,closed_at
+C01,support,2026-07-01T00:00:00Z
+C02,support,2026-07-10T00:00:00Z
+C03,identity,2026-07-01T00:00:00Z
+C04,support,2026-08-01T00:00:00Z
+C05,support,2026-08-10T00:00:00Z
+C06,identity,2026-08-05T00:00:00Z
+C07,support,2026-08-31T00:00:00Z
+C08,identity,2026-09-10T00:00:00Z

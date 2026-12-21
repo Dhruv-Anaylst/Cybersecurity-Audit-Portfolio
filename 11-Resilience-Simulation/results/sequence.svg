@@ -1,0 +1,179 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="1140" viewBox="0 0 1060 1140">
+<title>Recovery plans for the simulated Q3 outage</title>
+<rect width="100%" height="100%" fill="#f6f9fb"/>
+<g font-family="Segoe UI, Arial, sans-serif" fill="#153349">
+<text x="32" y="40" font-size="26" font-weight="700" fill="#153349" text-anchor="start">Northline   /   Recovery sequence</text>
+<text x="32" y="70" font-size="16" font-weight="400" fill="#153349" text-anchor="start">Minutes from interruption. Each color represents a single crew. Dashed lines show deadlines.</text>
+<rect x="32" y="88" width="15" height="15" rx="3" fill="#736796"/>
+<text x="54" y="101" font-size="15" font-weight="400" fill="#153349" text-anchor="start">Command</text>
+<rect x="197" y="88" width="15" height="15" rx="3" fill="#396aab"/>
+<text x="219" y="101" font-size="15" font-weight="400" fill="#153349" text-anchor="start">Platform</text>
+<rect x="362" y="88" width="15" height="15" rx="3" fill="#007869"/>
+<text x="384" y="101" font-size="15" font-weight="400" fill="#153349" text-anchor="start">Archive</text>
+<rect x="527" y="88" width="15" height="15" rx="3" fill="#b66126"/>
+<text x="549" y="101" font-size="15" font-weight="400" fill="#153349" text-anchor="start">Assurance</text>
+<rect x="20" y="120" width="1020" height="322" fill="#fff" rx="10"/>
+<text x="36" y="150" font-size="19" font-weight="700" fill="#153349" text-anchor="start">Fixed queue</text>
+<text x="1018" y="150" font-size="16" font-weight="600" fill="#153349" text-anchor="end">Ledger ready at 210 min    /    Common data age 14 min</text>
+<path d="M250.0 180v250" stroke="#d9e4ed"/>
+<text x="250.0" y="173" font-size="14" font-weight="400" fill="#506270" text-anchor="middle">0</text>
+<path d="M344.5 180v250" stroke="#d9e4ed"/>
+<text x="344.5" y="173" font-size="14" font-weight="400" fill="#506270" text-anchor="middle">30</text>
+<path d="M439.0 180v250" stroke="#d9e4ed"/>
+<text x="439.0" y="173" font-size="14" font-weight="400" fill="#506270" text-anchor="middle">60</text>
+<path d="M533.5 180v250" stroke="#d9e4ed"/>
+<text x="533.5" y="173" font-size="14" font-weight="400" fill="#506270" text-anchor="middle">90</text>
+<path d="M628.0 180v250" stroke="#d9e4ed"/>
+<text x="628.0" y="173" font-size="14" font-weight="400" fill="#506270" text-anchor="middle">120</text>
+<path d="M722.5 180v250" stroke="#d9e4ed"/>
+<text x="722.5" y="173" font-size="14" font-weight="400" fill="#506270" text-anchor="middle">150</text>
+<path d="M817.0 180v250" stroke="#d9e4ed"/>
+<text x="817.0" y="173" font-size="14" font-weight="400" fill="#506270" text-anchor="middle">180</text>
+<path d="M911.5 180v250" stroke="#d9e4ed"/>
+<text x="911.5" y="173" font-size="14" font-weight="400" fill="#506270" text-anchor="middle">210</text>
+<path d="M1006.0 180v250" stroke="#d9e4ed"/>
+<text x="1006.0" y="173" font-size="14" font-weight="400" fill="#506270" text-anchor="middle">240</text>
+<path d="M628.0 180v250" stroke="#b13e4a" stroke-width="1.5" stroke-dasharray="5,5"/>
+<path d="M439.0 180v250" stroke="#b13e4a" stroke-width="1.5" stroke-dasharray="5,5"/>
+<path d="M533.5 180v250" stroke="#b13e4a" stroke-width="1.5" stroke-dasharray="5,5"/>
+<text x="36" y="199" font-size="14" font-weight="400" fill="#153349" text-anchor="start">M   Declare and mobilize</text>
+<rect x="250.0" y="185" width="25.2" height="17" fill="#736796" rx="3"/>
+<text x="280.2" y="199" font-size="14" font-weight="600" fill="#153349" text-anchor="start">8</text>
+<text x="36" y="223" font-size="14" font-weight="400" fill="#153349" text-anchor="start">N   Activate network</text>
+<rect x="275.2" y="209" width="31.5" height="17" fill="#396aab" rx="3"/>
+<text x="311.7" y="223" font-size="14" font-weight="600" fill="#153349" text-anchor="start">18</text>
+<text x="36" y="247" font-size="14" font-weight="400" fill="#153349" text-anchor="start">D   Recover directory</text>
+<rect x="306.7" y="233" width="110.25" height="17" fill="#396aab" rx="3"/>
+<text x="421.95" y="247" font-size="14" font-weight="600" fill="#153349" text-anchor="start">53</text>
+<text x="36" y="271" font-size="14" font-weight="400" fill="#153349" text-anchor="start">QD   Verify directory</text>
+<rect x="416.95" y="257" width="22.05" height="17" fill="#b66126" rx="3"/>
+<text x="444.0" y="271" font-size="14" font-weight="600" fill="#153349" text-anchor="start">60</text>
+<text x="36" y="295" font-size="14" font-weight="400" fill="#153349" text-anchor="start">L   Replay ledger</text>
+<rect x="779.1999999999999" y="281" width="100.8" height="17" fill="#007869" rx="3"/>
+<text x="885.0" y="295" font-size="14" font-weight="600" fill="#153349" text-anchor="start">200</text>
+<text x="36" y="319" font-size="14" font-weight="400" fill="#153349" text-anchor="start">QL   Verify ledger</text>
+<rect x="880.0" y="305" width="31.5" height="17" fill="#b66126" rx="3"/>
+<text x="916.5" y="319" font-size="14" font-weight="600" fill="#153349" text-anchor="start">210</text>
+<text x="36" y="343" font-size="14" font-weight="400" fill="#153349" text-anchor="start">S   Replay settlement</text>
+<rect x="637.45" y="329" width="141.75" height="17" fill="#007869" rx="3"/>
+<text x="784.1999999999999" y="343" font-size="14" font-weight="600" fill="#153349" text-anchor="start">168</text>
+<text x="36" y="367" font-size="14" font-weight="400" fill="#153349" text-anchor="start">QS   Reconcile settlement</text>
+<rect x="911.5" y="353" width="37.8" height="17" fill="#b66126" rx="3"/>
+<text x="954.3" y="367" font-size="14" font-weight="600" fill="#153349" text-anchor="start">222</text>
+<text x="36" y="391" font-size="14" font-weight="400" fill="#153349" text-anchor="start">R   Restore reporting</text>
+<rect x="306.7" y="377" width="330.75" height="17" fill="#007869" rx="3"/>
+<text x="642.45" y="391" font-size="14" font-weight="600" fill="#153349" text-anchor="start">123</text>
+<text x="36" y="415" font-size="14" font-weight="400" fill="#153349" text-anchor="start">QR   Validate reporting</text>
+<rect x="949.3" y="401" width="47.25" height="17" fill="#b66126" rx="3"/>
+<text x="1001.55" y="415" font-size="14" font-weight="600" fill="#153349" text-anchor="start">237</text>
+<rect x="20" y="456" width="1020" height="322" fill="#fff" rx="10"/>
+<text x="36" y="486" font-size="19" font-weight="700" fill="#153349" text-anchor="start">Optimized queue</text>
+<text x="1018" y="486" font-size="16" font-weight="600" fill="#153349" text-anchor="end">Ledger ready at 70 min    /    Common data age 14 min</text>
+<path d="M250.0 516v250" stroke="#d9e4ed"/>
+<text x="250.0" y="509" font-size="14" font-weight="400" fill="#506270" text-anchor="middle">0</text>
+<path d="M344.5 516v250" stroke="#d9e4ed"/>
+<text x="344.5" y="509" font-size="14" font-weight="400" fill="#506270" text-anchor="middle">30</text>
+<path d="M439.0 516v250" stroke="#d9e4ed"/>
+<text x="439.0" y="509" font-size="14" font-weight="400" fill="#506270" text-anchor="middle">60</text>
+<path d="M533.5 516v250" stroke="#d9e4ed"/>
+<text x="533.5" y="509" font-size="14" font-weight="400" fill="#506270" text-anchor="middle">90</text>
+<path d="M628.0 516v250" stroke="#d9e4ed"/>
+<text x="628.0" y="509" font-size="14" font-weight="400" fill="#506270" text-anchor="middle">120</text>
+<path d="M722.5 516v250" stroke="#d9e4ed"/>
+<text x="722.5" y="509" font-size="14" font-weight="400" fill="#506270" text-anchor="middle">150</text>
+<path d="M817.0 516v250" stroke="#d9e4ed"/>
+<text x="817.0" y="509" font-size="14" font-weight="400" fill="#506270" text-anchor="middle">180</text>
+<path d="M911.5 516v250" stroke="#d9e4ed"/>
+<text x="911.5" y="509" font-size="14" font-weight="400" fill="#506270" text-anchor="middle">210</text>
+<path d="M1006.0 516v250" stroke="#d9e4ed"/>
+<text x="1006.0" y="509" font-size="14" font-weight="400" fill="#506270" text-anchor="middle">240</text>
+<path d="M628.0 516v250" stroke="#b13e4a" stroke-width="1.5" stroke-dasharray="5,5"/>
+<path d="M439.0 516v250" stroke="#b13e4a" stroke-width="1.5" stroke-dasharray="5,5"/>
+<path d="M533.5 516v250" stroke="#b13e4a" stroke-width="1.5" stroke-dasharray="5,5"/>
+<text x="36" y="535" font-size="14" font-weight="400" fill="#153349" text-anchor="start">M   Declare and mobilize</text>
+<rect x="250.0" y="521" width="25.2" height="17" fill="#736796" rx="3"/>
+<text x="280.2" y="535" font-size="14" font-weight="600" fill="#153349" text-anchor="start">8</text>
+<text x="36" y="559" font-size="14" font-weight="400" fill="#153349" text-anchor="start">N   Activate network</text>
+<rect x="275.2" y="545" width="31.5" height="17" fill="#396aab" rx="3"/>
+<text x="311.7" y="559" font-size="14" font-weight="600" fill="#153349" text-anchor="start">18</text>
+<text x="36" y="583" font-size="14" font-weight="400" fill="#153349" text-anchor="start">D   Recover directory</text>
+<rect x="306.7" y="569" width="110.25" height="17" fill="#396aab" rx="3"/>
+<text x="421.95" y="583" font-size="14" font-weight="600" fill="#153349" text-anchor="start">53</text>
+<text x="36" y="607" font-size="14" font-weight="400" fill="#153349" text-anchor="start">QD   Verify directory</text>
+<rect x="416.95" y="593" width="22.05" height="17" fill="#b66126" rx="3"/>
+<text x="444.0" y="607" font-size="14" font-weight="600" fill="#153349" text-anchor="start">60</text>
+<text x="36" y="631" font-size="14" font-weight="400" fill="#153349" text-anchor="start">L   Replay ledger</text>
+<rect x="306.7" y="617" width="100.8" height="17" fill="#007869" rx="3"/>
+<text x="412.5" y="631" font-size="14" font-weight="600" fill="#153349" text-anchor="start">50</text>
+<text x="36" y="655" font-size="14" font-weight="400" fill="#153349" text-anchor="start">QL   Verify ledger</text>
+<rect x="439.0" y="641" width="31.5" height="17" fill="#b66126" rx="3"/>
+<text x="475.5" y="655" font-size="14" font-weight="600" fill="#153349" text-anchor="start">70</text>
+<text x="36" y="679" font-size="14" font-weight="400" fill="#153349" text-anchor="start">S   Replay settlement</text>
+<rect x="407.5" y="665" width="141.75" height="17" fill="#007869" rx="3"/>
+<text x="554.25" y="679" font-size="14" font-weight="600" fill="#153349" text-anchor="start">95</text>
+<text x="36" y="703" font-size="14" font-weight="400" fill="#153349" text-anchor="start">QS   Reconcile settlement</text>
+<rect x="549.25" y="689" width="37.8" height="17" fill="#b66126" rx="3"/>
+<text x="592.05" y="703" font-size="14" font-weight="600" fill="#153349" text-anchor="start">107</text>
+<text x="36" y="727" font-size="14" font-weight="400" fill="#153349" text-anchor="start">R   Restore reporting</text>
+<rect x="549.25" y="713" width="330.75" height="17" fill="#007869" rx="3"/>
+<text x="885.0" y="727" font-size="14" font-weight="600" fill="#153349" text-anchor="start">200</text>
+<text x="36" y="751" font-size="14" font-weight="400" fill="#153349" text-anchor="start">QR   Validate reporting</text>
+<rect x="880.0" y="737" width="47.25" height="17" fill="#b66126" rx="3"/>
+<text x="932.25" y="751" font-size="14" font-weight="600" fill="#153349" text-anchor="start">215</text>
+<rect x="20" y="792" width="1020" height="322" fill="#fff" rx="10"/>
+<text x="36" y="822" font-size="19" font-weight="700" fill="#153349" text-anchor="start">Warm directory + paired snapshots</text>
+<text x="1018" y="822" font-size="16" font-weight="600" fill="#153349" text-anchor="end">Ledger ready at 60 min    /    Common data age 8 min</text>
+<path d="M250.0 852v250" stroke="#d9e4ed"/>
+<text x="250.0" y="845" font-size="14" font-weight="400" fill="#506270" text-anchor="middle">0</text>
+<path d="M344.5 852v250" stroke="#d9e4ed"/>
+<text x="344.5" y="845" font-size="14" font-weight="400" fill="#506270" text-anchor="middle">30</text>
+<path d="M439.0 852v250" stroke="#d9e4ed"/>
+<text x="439.0" y="845" font-size="14" font-weight="400" fill="#506270" text-anchor="middle">60</text>
+<path d="M533.5 852v250" stroke="#d9e4ed"/>
+<text x="533.5" y="845" font-size="14" font-weight="400" fill="#506270" text-anchor="middle">90</text>
+<path d="M628.0 852v250" stroke="#d9e4ed"/>
+<text x="628.0" y="845" font-size="14" font-weight="400" fill="#506270" text-anchor="middle">120</text>
+<path d="M722.5 852v250" stroke="#d9e4ed"/>
+<text x="722.5" y="845" font-size="14" font-weight="400" fill="#506270" text-anchor="middle">150</text>
+<path d="M817.0 852v250" stroke="#d9e4ed"/>
+<text x="817.0" y="845" font-size="14" font-weight="400" fill="#506270" text-anchor="middle">180</text>
+<path d="M911.5 852v250" stroke="#d9e4ed"/>
+<text x="911.5" y="845" font-size="14" font-weight="400" fill="#506270" text-anchor="middle">210</text>
+<path d="M1006.0 852v250" stroke="#d9e4ed"/>
+<text x="1006.0" y="845" font-size="14" font-weight="400" fill="#506270" text-anchor="middle">240</text>
+<path d="M628.0 852v250" stroke="#b13e4a" stroke-width="1.5" stroke-dasharray="5,5"/>
+<path d="M439.0 852v250" stroke="#b13e4a" stroke-width="1.5" stroke-dasharray="5,5"/>
+<path d="M533.5 852v250" stroke="#b13e4a" stroke-width="1.5" stroke-dasharray="5,5"/>
+<text x="36" y="871" font-size="14" font-weight="400" fill="#153349" text-anchor="start">M   Declare and mobilize</text>
+<rect x="250.0" y="857" width="25.2" height="17" fill="#736796" rx="3"/>
+<text x="280.2" y="871" font-size="14" font-weight="600" fill="#153349" text-anchor="start">8</text>
+<text x="36" y="895" font-size="14" font-weight="400" fill="#153349" text-anchor="start">N   Activate network</text>
+<rect x="275.2" y="881" width="31.5" height="17" fill="#396aab" rx="3"/>
+<text x="311.7" y="895" font-size="14" font-weight="600" fill="#153349" text-anchor="start">18</text>
+<text x="36" y="919" font-size="14" font-weight="400" fill="#153349" text-anchor="start">D   Recover directory</text>
+<rect x="306.7" y="905" width="47.25" height="17" fill="#396aab" rx="3"/>
+<text x="358.95" y="919" font-size="14" font-weight="600" fill="#153349" text-anchor="start">33</text>
+<text x="36" y="943" font-size="14" font-weight="400" fill="#153349" text-anchor="start">QD   Verify directory</text>
+<rect x="353.95" y="929" width="22.05" height="17" fill="#b66126" rx="3"/>
+<text x="381.0" y="943" font-size="14" font-weight="600" fill="#153349" text-anchor="start">40</text>
+<text x="36" y="967" font-size="14" font-weight="400" fill="#153349" text-anchor="start">L   Replay ledger</text>
+<rect x="306.7" y="953" width="100.8" height="17" fill="#007869" rx="3"/>
+<text x="412.5" y="967" font-size="14" font-weight="600" fill="#153349" text-anchor="start">50</text>
+<text x="36" y="991" font-size="14" font-weight="400" fill="#153349" text-anchor="start">QL   Verify ledger</text>
+<rect x="407.5" y="977" width="31.5" height="17" fill="#b66126" rx="3"/>
+<text x="444.0" y="991" font-size="14" font-weight="600" fill="#153349" text-anchor="start">60</text>
+<text x="36" y="1015" font-size="14" font-weight="400" fill="#153349" text-anchor="start">S   Replay settlement</text>
+<rect x="407.5" y="1001" width="141.75" height="17" fill="#007869" rx="3"/>
+<text x="554.25" y="1015" font-size="14" font-weight="600" fill="#153349" text-anchor="start">95</text>
+<text x="36" y="1039" font-size="14" font-weight="400" fill="#153349" text-anchor="start">QS   Reconcile settlement</text>
+<rect x="549.25" y="1025" width="37.8" height="17" fill="#b66126" rx="3"/>
+<text x="592.05" y="1039" font-size="14" font-weight="600" fill="#153349" text-anchor="start">107</text>
+<text x="36" y="1063" font-size="14" font-weight="400" fill="#153349" text-anchor="start">R   Restore reporting</text>
+<rect x="549.25" y="1049" width="330.75" height="17" fill="#007869" rx="3"/>
+<text x="885.0" y="1063" font-size="14" font-weight="600" fill="#153349" text-anchor="start">200</text>
+<text x="36" y="1087" font-size="14" font-weight="400" fill="#153349" text-anchor="start">QR   Validate reporting</text>
+<rect x="880.0" y="1073" width="47.25" height="17" fill="#b66126" rx="3"/>
+<text x="932.25" y="1087" font-size="14" font-weight="600" fill="#153349" text-anchor="start">215</text>
+<text x="32" y="1128" font-size="15" font-weight="400" fill="#153349" text-anchor="start">Targets in minutes     Ledger 60    ·    Directory 90    ·    Settlement 120    ·    Reporting 480 (off scale)</text>
+</g>
+</svg>

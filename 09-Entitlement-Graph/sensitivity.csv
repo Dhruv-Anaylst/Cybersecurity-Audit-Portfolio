@@ -1,0 +1,5 @@
+omit,remaining_P11_EU_F02_paths,rights_lost,affected_people,losses
+E03,1,0,0,none
+E02,1,0,0,none
+E02 E03,0,1,1,P11 EU F02
+E30,0,4,4,P11 EU F02 / P12 US F02 / P15 EU F02 / P19 EU F02
