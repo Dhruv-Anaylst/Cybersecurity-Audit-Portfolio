@@ -1,0 +1,4 @@
+Control,Criterion,Observation,Status
+ITGC-01,Approve every routine release before deployment,"CH01 approved 09:00 deployed 10:00, CH02 approved 11:25 deployed 11:00",Fail
+ITGC-02,Separate approver from implementer,CH01 A/B and CH02 C/D are distinct pairs,Pass
+ITGC-03,Disable accounts within 24 hours of departure,"EX01 disabled after 2 hours, EX02 after 5 hours",Pass

@@ -1,0 +1,4 @@
+Control,Criterion,Observation,Status
+ISO-01,A.5.9 inventory records must include owners,All 6 sampled assets have owners,Pass
+ISO-02,A.8.13 internal restore test interval at most 90 days,Latest successful restore test 121 days ago,Fail
+ISO-03,A.5.18 privileged access reviews require sign-off,"Quarterly review listed, signature page missing",Review

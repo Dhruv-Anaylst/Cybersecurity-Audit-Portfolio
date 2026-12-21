@@ -1,0 +1,6 @@
+Control,Finding,Likelihood,Impact,Owner,Status,Action,Retest
+AC-04,Short local passwords permitted,3,4,Endpoint lead,Open,Set the approved 14-character minimum and review existing accounts.,Collect a fresh policy export and verify the effective minimum is at least 14.
+AWS-02,Archive versioning suspended,2,4,Cloud owner,Open,Enable versioning and document recovery procedures.,Confirm Enabled and demonstrate recovery of a previous synthetic object version in a test bucket.
+ISO-02,Recovery testing overdue,3,5,Continuity lead,Open,Run an isolated restore and schedule recurring exercises.,Inspect a dated test record within 90 days with a successful integrity check and owner sign-off.
+LIN-01,Direct root login allowed,2,4,Linux administrator,Open,"Verify named administrative access and recovery options, then disable direct root login through change control.",Confirm PermitRootLogin is no for all in-scope contexts and named administration remains available.
+ITGC-01,Release approval after deployment,3,4,Release manager,Open,Require recorded approval before routine deployment and document emergency exceptions separately.,Review the next five routine releases for distinct approvers and approval timestamps earlier than deployment.

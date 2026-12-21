@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Security audit overview | Simulated portfolio</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:4vw;max-width:1060px;background:#f1f5f8;color:#142c42;font:16px/1.55 system-ui}
+header{background:#112e48;color:white;padding:clamp(18px,4vw,44px);border-radius:18px}
+small{font-weight:700;letter-spacing:.09em;color:#166967}header small{color:#72e6d0}
+h1{font-size:clamp(26px,5vw,44px);margin:.25em 0 .65em;line-height:1.15}
+section{display:flex;gap:14px;flex-wrap:wrap}section div{flex:1;min-width:105px;font-size:14px}b{display:block;font-size:32px}
+article,footer{padding:20px;margin:12px 0;background:white;border:1px solid #dce5ed;border-radius:12px}
+h3{margin:5px 0}h2{margin:28px 0 12px}aside{float:right;font-weight:bold;padding:4px 10px;border-radius:6px;font-size:14px;background:#dff5ed}
+.High,.Critical{background:#ffe3dc;color:#8c2b1a}.Medium{background:#fff1c3;color:#724600}
+summary{cursor:pointer;color:#086962;font-weight:600;margin-top:8px}select{padding:6px;border-radius:6px}
+@media(max-width:450px){aside{float:none;width:fit-content;margin-bottom:6px}}
+</style>
+<header><small>SIMULATED DATA &nbsp; / &nbsp; FIVE AUDITS</small><h1>Security audit overview</h1><section><!--cards--></section></header>
+<main><h2>Remediation priorities</h2>
+<label>Risk status <select id="filter"><option>All</option><option>Open</option><option>Closed</option></select></label>
+<p id="empty" hidden>No risks match this filter.</p>
+<!--risks-->
+<footer><strong>Evidence requests</strong><ul><!--reviews--></ul>Scores reflect likelihood × impact. Control counts describe the original assessment.</footer></main>
+<script>
+const filter = document.querySelector('#filter');
+filter.onchange = () => {
+  for (const item of document.querySelectorAll('article')) {
+    item.hidden = filter.value !== 'All' && item.dataset.state !== filter.value;
+  }
+  document.querySelector('#empty').hidden = !!document.querySelector('article:not([hidden])');
+};
+</script></html>

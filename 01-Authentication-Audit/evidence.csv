@@ -1,0 +1,9 @@
+Control,Criterion,Observation,Status
+AC-01,Guest must be disabled,Guest enabled = false,Pass
+AC-02,Every administrator needs recorded approval,"Admin A approved, Admin B approval file unavailable",Review
+AC-03,Enabled human accounts must require passwords,3 of 3 require passwords,Pass
+AC-04,Minimum password length must be at least 14,Local minimum = 8 characters,Fail
+AC-05,Lockout threshold must be 1 to 10,Threshold = 5 attempts,Pass
+AC-06,Enable all firewall profiles,"Domain, Private and Public enabled",Pass
+AC-07,Real-time endpoint protection must be active,Real-time protection active,Pass
+AC-08,Audit successful and failed logons,Logon = Success and Failure,Pass

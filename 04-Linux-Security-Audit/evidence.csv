@@ -1,0 +1,4 @@
+Control,Criterion,Observation,Status
+LIN-01,Direct SSH login as root must be disabled,PermitRootLogin = prohibit-password,Fail
+LIN-02,Disable SSH password authentication,PasswordAuthentication = no,Pass
+LIN-03,Enable host firewall,"Firewall active, default incoming deny",Pass

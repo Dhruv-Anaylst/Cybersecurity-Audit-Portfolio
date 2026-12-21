@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Security audit overview | Simulated portfolio</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:4vw;max-width:1060px;background:#f1f5f8;color:#142c42;font:16px/1.55 system-ui}
+header{background:#112e48;color:white;padding:clamp(18px,4vw,44px);border-radius:18px}
+small{font-weight:700;letter-spacing:.09em;color:#166967}header small{color:#72e6d0}
+h1{font-size:clamp(26px,5vw,44px);margin:.25em 0 .65em;line-height:1.15}
+section{display:flex;gap:14px;flex-wrap:wrap}section div{flex:1;min-width:105px;font-size:14px}b{display:block;font-size:32px}
+article,footer{padding:20px;margin:12px 0;background:white;border:1px solid #dce5ed;border-radius:12px}
+h3{margin:5px 0}h2{margin:28px 0 12px}aside{float:right;font-weight:bold;padding:4px 10px;border-radius:6px;font-size:14px;background:#dff5ed}
+.High,.Critical{background:#ffe3dc;color:#8c2b1a}.Medium{background:#fff1c3;color:#724600}
+summary{cursor:pointer;color:#086962;font-weight:600;margin-top:8px}select{padding:6px;border-radius:6px}
+@media(max-width:450px){aside{float:none;width:fit-content;margin-bottom:6px}}
+</style>
+<header><small>SIMULATED DATA &nbsp; / &nbsp; FIVE AUDITS</small><h1>Security audit overview</h1><section><div><b>20</b>Controls</div><div><b>13</b>Passed</div><div><b>5</b>Failed</div><div><b>2</b>Awaiting evidence</div><div><b>5</b>Open risks</div></section></header>
+<main><h2>Remediation priorities</h2>
+<label>Risk status <select id="filter"><option>All</option><option>Open</option><option>Closed</option></select></label>
+<p id="empty" hidden>No risks match this filter.</p>
+<article data-state="Open"><aside class="High">15/25 · High</aside>
+<small>ISO-02 / Open</small><h3>Recovery testing overdue</h3>
+Continuity lead · Run an isolated restore and schedule recurring exercises.<details><summary>Closure test</summary>Inspect a dated test record within 90 days with a successful integrity check and owner sign-off.</details></article><article data-state="Open"><aside class="High">12/25 · High</aside>
+<small>AC-04 / Open</small><h3>Short local passwords permitted</h3>
+Endpoint lead · Set the approved 14-character minimum and review existing accounts.<details><summary>Closure test</summary>Collect a fresh policy export and verify the effective minimum is at least 14.</details></article><article data-state="Open"><aside class="High">12/25 · High</aside>
+<small>ITGC-01 / Open</small><h3>Release approval after deployment</h3>
+Release manager · Require recorded approval before routine deployment and document emergency exceptions separately.<details><summary>Closure test</summary>Review the next five routine releases for distinct approvers and approval timestamps earlier than deployment.</details></article><article data-state="Open"><aside class="Medium">8/25 · Medium</aside>
+<small>AWS-02 / Open</small><h3>Archive versioning suspended</h3>
+Cloud owner · Enable versioning and document recovery procedures.<details><summary>Closure test</summary>Confirm Enabled and demonstrate recovery of a previous synthetic object version in a test bucket.</details></article><article data-state="Open"><aside class="Medium">8/25 · Medium</aside>
+<small>LIN-01 / Open</small><h3>Direct root login allowed</h3>
+Linux administrator · Verify named administrative access and recovery options, then disable direct root login through change control.<details><summary>Closure test</summary>Confirm PermitRootLogin is no for all in-scope contexts and named administration remains available.</details></article>
+<footer><strong>Evidence requests</strong><ul><li>AC-02 — Admin A approved, Admin B approval file unavailable</li><li>ISO-03 — Quarterly review listed, signature page missing</li></ul>Scores reflect likelihood × impact. Control counts describe the original assessment.</footer></main>
+<script>
+const filter = document.querySelector('#filter');
+filter.onchange = () => {
+  for (const item of document.querySelectorAll('article')) {
+    item.hidden = filter.value !== 'All' && item.dataset.state !== filter.value;
+  }
+  document.querySelector('#empty').hidden = !!document.querySelector('article:not([hidden])');
+};
+</script></html>

@@ -1,0 +1,4 @@
+Control,Criterion,Observation,Status
+AWS-01,Enable all four S3 public access blocks,archive-lab flags = true / true / true / true,Pass
+AWS-02,Enable versioning for the archive,archive-lab versioning = Suspended,Fail
+AWS-03,Record multi-region management activity,"trail-lab logging = true, multi-region = true, management events = all",Pass
