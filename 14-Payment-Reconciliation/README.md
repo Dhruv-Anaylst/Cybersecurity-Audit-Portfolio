@@ -6,6 +6,8 @@
 
 [Movement results](results.csv) · [Currency totals](totals.csv) · [Reconciliation SQL](reconcile.sql) · [Python runner](run.py) · [Boundary tests](test_settlement.py)
 
+![Four posting gaps offset to zero in the USD batch](variance.svg)
+
 ## Reperform the USD tie-out
 
 For each movement, subtract the signed platform amount from the total ledger postings. The processor agrees with the platform on all six USD entries.
@@ -59,4 +61,4 @@ python 14-Payment-Reconciliation/run.py --check
 python -m unittest discover -s 14-Payment-Reconciliation -v
 ~~~
 
-Omit the check flag to regenerate the two CSV outputs. The cutoff test replays C07 exactly at L08's timestamp and one second later, preserving the original reporting boundary.
+Omit the check flag to regenerate the two CSV outputs and the movement chart. The cutoff test replays C07 exactly at L08's timestamp and one second later, preserving the original reporting boundary.

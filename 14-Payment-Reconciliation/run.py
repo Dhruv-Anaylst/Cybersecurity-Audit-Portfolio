@@ -8,6 +8,8 @@ from io import StringIO
 from pathlib import Path
 import sqlite3
 
+from variance_chart import bridge
+
 ROOT = Path(__file__).resolve().parent
 CUTOFF = "2026-10-02T00:00:00Z"
 SCHEMA = {
@@ -107,6 +109,13 @@ def main():
                 raise SystemExit("Stale or missing " + name)
         else:
             path.write_text(expected, encoding="utf8", newline="\n")
+    image = ROOT / "variance.svg"
+    chart = bridge(rows, totals)
+    if args.check:
+        if not image.exists() or image.read_text(encoding="utf8") != chart:
+            raise SystemExit("Stale movement chart")
+    else:
+        image.write_text(chart, encoding="utf8", newline="\n")
     print(len(rows), "movements", dict(Counter(r["decision"] for r in rows)))
 
 
