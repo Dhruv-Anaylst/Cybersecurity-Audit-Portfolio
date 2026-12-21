@@ -6,7 +6,7 @@ Three systems each report **six USD entries totaling $301**. The counts agree. T
 
 [![Four movement differences of minus 5, plus 5, plus 18 and minus 18 dollars cancel at the batch level](14-Payment-Reconciliation/variance.svg)](14-Payment-Reconciliation/)
 
-**Hold sign-off.** One payment posted twice and another never reached the ledger by cutoff. Two more were off by five dollars in opposite directions. The four absolute differences total $46. They measure reconciliation exceptions, not a proven loss. [Trace the postings](14-Payment-Reconciliation/results.csv) · [Read the SQL](14-Payment-Reconciliation/reconcile.sql) · [Review the decision](14-Payment-Reconciliation/)
+**Hold sign-off.** One payment posted twice and another never reached the ledger by cutoff. Two more were off by five dollars in opposite directions. The four absolute differences total $46. The amounts alone cannot establish cash loss. [Trace the postings](14-Payment-Reconciliation/results.csv) · [Read the SQL](14-Payment-Reconciliation/reconcile.sql) · [Review the decision](14-Payment-Reconciliation/)
 
 ## Choose a starting point
 
