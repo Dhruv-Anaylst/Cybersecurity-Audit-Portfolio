@@ -1,5 +1,7 @@
 # Cybersecurity Audit Portfolio
 
+[**One-page brief (PDF)**](PROJECT-BRIEF.pdf) · [Trace the four differences](14-Payment-Reconciliation/results.csv) · [Inspect reconciliation SQL](14-Payment-Reconciliation/reconcile.sql)
+
 **Northline · A simulated payments company · Python & SQLite**
 
 Three systems each report **six USD entries totaling $301**. The counts agree. The totals agree. Should the controller sign off?
