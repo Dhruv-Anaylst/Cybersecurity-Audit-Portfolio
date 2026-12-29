@@ -20,7 +20,7 @@ Three systems each report **six USD entries totaling $301**. The counts agree. T
 | Audit judgment | [Independent closure review](12-Closure-Retest/) | How to distinguish a failed fix from missing evidence |
 | Engineering quality | [Verification command](verify.py) | Rebuild calculations in memory, compare saved outputs and run 110 tests |
 
-[Download the portfolio](https://github.com/Dhruv-Anaylst/Cybersecurity-Audit-Portfolio/archive/refs/heads/main.zip) · [Review guide](REVIEW.md) · [Case files and offline tools](https://github.com/Dhruv-Anaylst/Cybersecurity-Audit-Portfolio/releases/latest)
+[Download case files and offline tools (ZIP)](https://github.com/Dhruv-Anaylst/Cybersecurity-Audit-Portfolio/archive/refs/heads/main.zip) · [Review guide](REVIEW.md)
 
 ## Six follow-up projects
 
@@ -67,4 +67,4 @@ python 14-Payment-Reconciliation/run.py --check
 
 Open the downloaded HTML files in a browser to interact with the [audit dashboard](08-Security-Dashboard/) and [model experiment](13-Model-Governance/). The GitHub file viewer displays their source.
 
-**Scope and attribution** · A learning portfolio developed with AI assistance. The company, records, policies and audit decisions are fictional. No client engagement, live environment assessment, certification or professional attestation is claimed.
+**Scope** · This audit is a simulation. The company, records, policies and audit decisions are fictional. The findings apply only to the sample data.
