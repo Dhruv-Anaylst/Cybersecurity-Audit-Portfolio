@@ -1,6 +1,6 @@
 # Cybersecurity Audit Portfolio
 
-[**One-page brief (PDF)**](PROJECT-BRIEF.pdf) · [Trace the four differences](14-Payment-Reconciliation/results.csv) · [Inspect reconciliation SQL](14-Payment-Reconciliation/reconcile.sql)
+[**Interactive case**](https://dhruvagnihotri.cv/projects/#payment-reconciliation) · [Which checks catch the errors?](insights/) · [One-page PDF](PROJECT-BRIEF.pdf)
 
 **Northline · A simulated payments company · Python & SQLite**
 

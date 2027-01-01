@@ -22,3 +22,7 @@ jobs:
         run: |
           python3 --version
           python3 verify.py
+      - name: Verify the follow-up analysis and published chart
+        run: |
+          python -m unittest insights.test_review
+          python -m insights.review --check
